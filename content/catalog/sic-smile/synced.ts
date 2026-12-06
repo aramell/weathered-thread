@@ -8,8 +8,8 @@ export const synced = {
   "url": "https://www.etsy.com/listing/4589978644/smile-youre-in-sea-isle-embroidered",
   "state": "active",
   "priceCents": 3600,
-  "quantity": 260,
-  "createdTimestamp": 1792977325,
+  "quantity": 259,
+  "createdTimestamp": 1796528471,
   "variations": [
     {
       "productId": 35130165340,
@@ -561,7 +561,7 @@ export const synced = {
         }
       ],
       "priceCents": 3800,
-      "quantity": 5
+      "quantity": 4
     },
     {
       "productId": 36278686034,
