@@ -8,8 +8,8 @@ export const synced = {
   "url": "https://www.etsy.com/listing/4603862941/pickleball-sea-isle-city-embroidered",
   "state": "active",
   "priceCents": 3600,
-  "quantity": 260,
-  "createdTimestamp": 1793234607,
+  "quantity": 259,
+  "createdTimestamp": 1796692303,
   "variations": [
     {
       "productId": 35275375211,
@@ -945,7 +945,7 @@ export const synced = {
         }
       ],
       "priceCents": 4800,
-      "quantity": 5
+      "quantity": 4
     },
     {
       "productId": 36278613600,
