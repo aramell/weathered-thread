@@ -8,8 +8,8 @@ export const synced = {
   "url": "https://www.etsy.com/listing/4605331012/seagull-with-a-french-fry-sea-isle-city",
   "state": "active",
   "priceCents": 3600,
-  "quantity": 257,
-  "createdTimestamp": 1796576511,
+  "quantity": 256,
+  "createdTimestamp": 1796774025,
   "variations": [
     {
       "productId": 35713566768,
@@ -825,7 +825,7 @@ export const synced = {
         }
       ],
       "priceCents": 4800,
-      "quantity": 3
+      "quantity": 2
     },
     {
       "productId": 35713566740,
