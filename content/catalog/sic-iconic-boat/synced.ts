@@ -8,8 +8,8 @@ export const synced = {
   "url": "https://www.etsy.com/listing/4603867680/sea-isle-city-iconic-boat-embroidered",
   "state": "active",
   "priceCents": 3600,
-  "quantity": 258,
-  "createdTimestamp": 1796345594,
+  "quantity": 257,
+  "createdTimestamp": 1796999191,
   "variations": [
     {
       "productId": 35656017710,
@@ -681,7 +681,7 @@ export const synced = {
         }
       ],
       "priceCents": 3800,
-      "quantity": 4
+      "quantity": 3
     },
     {
       "productId": 35656017690,
