@@ -1,4 +1,4 @@
-# Keeps content/catalog/*/synced.ts in step with Etsy. Runs the same `npm run sync:etsy` you run
+# Keeps content/catalog/*/synced.ts and the design photos in step with Etsy. Runs the same `npm run sync:etsy` you run
 # locally; if the synced files changed, commits them to main, which triggers a Vercel deploy.
 # Needs repo secrets ETSY_API_KEY and ETSY_REFRESH_TOKEN (see content/catalog/README.md); the rotated
 # token is carried between runs in the Actions cache.
@@ -72,6 +72,13 @@ jobs:
           path: .etsy-token-cache
           key: etsy-token-${{ github.run_id }}
 
+      # Copies photos Etsy added, drops ones it removed, keeps order and alt text (scripts/sync-photos.ts).
+      # A failure here must not hold back the prices above, so it is reported at the end instead.
+      - name: Sync photos from Etsy
+        id: photos
+        continue-on-error: true
+        run: npm run sync:photos
+
       - name: Check the catalog and types
         run: |
           npm run check:catalog
@@ -80,15 +87,21 @@ jobs:
 
       - name: Commit changes
         run: |
-          if git diff --quiet -- content/catalog; then
+          if git diff --quiet -- content/catalog public/images/designs && [ -z "$(git ls-files --others --exclude-standard -- public/images/designs)" ]; then
             echo "Catalog already in sync; nothing to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/catalog
+          git add content/catalog public/images/designs
           git commit -m "Sync Etsy catalog"
           git push origin main
+
+      - name: Fail if the photo sync failed
+        if: steps.photos.outcome == 'failure'
+        run: |
+          echo "::error::Photos could not be synced (the catalog and prices above were). See the 'Sync photos from Etsy' step."
+          exit 1
 
       # A listing Etsy no longer has is skipped, not fatal (a hidden design is skipped quietly), so everything else above still
       # synced. Fail here, after the push, so GitHub emails the owner to fix that listing.

@@ -66,16 +66,15 @@ export const authored = {
 } as const satisfies AuthoredContent;
 ```
 
-## Refreshing photos after you change them on Etsy
+## Photos follow Etsy automatically
 
-`npm run sync:etsy` refreshes prices, variations and the list of Etsy photo URLs. Photos are served from this site, so copy them over too:
+The photos the site shows are copies in `public/images/designs/{slug}/NN.jpg`, listed in each design's `authored.ts`. The sync workflow runs `npm run sync:photos` after `sync:etsy`, so the copies match the listing's photos: same photos, same order (the first is the thumbnail), each scaled to fit 1600px. You can run it by hand too: `npm run sync:photos`, or `npm run sync:photos -- sic-wave` for one design.
 
-```text
-npm run sync:etsy
-npm run sync:photos                 # every design, or: npm run sync:photos -- sic-wave
-```
+Each photo in `authored.ts` carries `etsyImage`, Etsy's id for the picture, and photos are matched by it. A photo you only reorder on Etsy keeps its file and alt text; a photo you add is downloaded; a photo you delete on Etsy is deleted here. Only the `photos` list in `authored.ts` is rewritten.
 
-`sync:photos` rewrites `public/images/designs/{slug}/NN.jpg` in Etsy's order (1600px max) and never touches `authored.ts`. For a new design it prints a `photos` block to paste into `authored.ts` (fill in every `alt`). For an existing design it prints `CHECK:` lines where the count, order or crop no longer matches the alt text on file; update those alts before you commit. Run `npm run check:catalog` afterwards.
+**Alt text:** a new photo gets the alt text from Etsy if you wrote any there, otherwise a placeholder, `Design name, photo N`, and the run shows a warning listing them. Replace each placeholder with a real description in `authored.ts` (keep the `etsyImage` line); the next sync leaves your wording alone.
+
+A new design has no `photos` list yet: add `photos: [],` to its `authored.ts` and run `npm run sync:photos -- {slug}`. If one design fails to download, it is left exactly as it was and the workflow fails at the end (prices still sync and commit first).
 
 Only active listings can be synced: Etsy returns 404 for an inactive one, so add an inactive listing to `listings.json` after you reactivate it.
 
