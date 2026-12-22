@@ -705,7 +705,8 @@ export const synced = {
         }
       ],
       "priceCents": 3200,
-      "quantity": 0
+      "quantity": 0,
+      "enabled": false
     },
     {
       "productId": 35332635289,
@@ -729,7 +730,8 @@ export const synced = {
         }
       ],
       "priceCents": 3200,
-      "quantity": 0
+      "quantity": 0,
+      "enabled": false
     },
     {
       "productId": 35713566748,
@@ -753,7 +755,8 @@ export const synced = {
         }
       ],
       "priceCents": 3200,
-      "quantity": 0
+      "quantity": 0,
+      "enabled": false
     },
     {
       "productId": 36278570038,
@@ -777,7 +780,8 @@ export const synced = {
         }
       ],
       "priceCents": 3600,
-      "quantity": 0
+      "quantity": 0,
+      "enabled": false
     },
     {
       "productId": 35332635287,
@@ -1089,7 +1093,8 @@ export const synced = {
         }
       ],
       "priceCents": 3200,
-      "quantity": 0
+      "quantity": 0,
+      "enabled": false
     },
     {
       "productId": 35332635273,
@@ -1113,7 +1118,8 @@ export const synced = {
         }
       ],
       "priceCents": 3200,
-      "quantity": 0
+      "quantity": 0,
+      "enabled": false
     },
     {
       "productId": 35713566728,
@@ -1137,7 +1143,8 @@ export const synced = {
         }
       ],
       "priceCents": 3200,
-      "quantity": 0
+      "quantity": 0,
+      "enabled": false
     },
     {
       "productId": 35901941471,
@@ -1161,7 +1168,8 @@ export const synced = {
         }
       ],
       "priceCents": 3600,
-      "quantity": 0
+      "quantity": 0,
+      "enabled": false
     },
     {
       "productId": 35332635271,
@@ -1473,7 +1481,8 @@ export const synced = {
         }
       ],
       "priceCents": 3200,
-      "quantity": 0
+      "quantity": 0,
+      "enabled": false
     },
     {
       "productId": 35713566716,
@@ -1497,7 +1506,8 @@ export const synced = {
         }
       ],
       "priceCents": 3200,
-      "quantity": 0
+      "quantity": 0,
+      "enabled": false
     },
     {
       "productId": 35713566714,
@@ -1521,7 +1531,8 @@ export const synced = {
         }
       ],
       "priceCents": 3200,
-      "quantity": 0
+      "quantity": 0,
+      "enabled": false
     },
     {
       "productId": 36278570022,
@@ -1545,10 +1556,18 @@ export const synced = {
         }
       ],
       "priceCents": 3600,
-      "quantity": 0
+      "quantity": 0,
+      "enabled": false
     }
   ],
   "images": [
+    {
+      "url": "https://i.etsystatic.com/68094452/r/il/ade49b/9128822093/il_570xN.9128822093_gbrw.jpg",
+      "fullUrl": "https://i.etsystatic.com/68094452/r/il/ade49b/9128822093/il_fullxfull.9128822093_gbrw.jpg",
+      "width": 2000,
+      "height": 1500,
+      "alt": ""
+    },
     {
       "url": "https://i.etsystatic.com/68094452/r/il/6670c9/8885600406/il_570xN.8885600406_hn2b.jpg",
       "fullUrl": "https://i.etsystatic.com/68094452/r/il/6670c9/8885600406/il_fullxfull.8885600406_hn2b.jpg",
@@ -1575,6 +1594,13 @@ export const synced = {
       "fullUrl": "https://i.etsystatic.com/68094452/r/il/13461b/8885599630/il_fullxfull.8885599630_et2o.jpg",
       "width": 2000,
       "height": 2000,
+      "alt": ""
+    },
+    {
+      "url": "https://i.etsystatic.com/68094452/r/il/2558df/9128820927/il_570xN.9128820927_qquc.jpg",
+      "fullUrl": "https://i.etsystatic.com/68094452/r/il/2558df/9128820927/il_fullxfull.9128820927_qquc.jpg",
+      "width": 2000,
+      "height": 1500,
       "alt": ""
     },
     {
