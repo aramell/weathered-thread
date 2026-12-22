@@ -87,5 +87,10 @@ Re-running the sync only ever rewrites `synced.ts`; `authored.ts` and `index.ts`
 
 `.github/workflows/sync-etsy.yml` runs `npm run sync:etsy` every 6 hours (and on demand from the Actions tab), then commits any change to `content/catalog/` to `main`; the push triggers the Vercel deploy. It needs two repo secrets, `ETSY_API_KEY` and `ETSY_REFRESH_TOKEN`, set with `gh secret set`. Live inventory at request time (`lib/etsy-live.ts`) uses its own refresh token, `ETSY_LIVE_REFRESH_TOKEN` in Vercel, because Etsy rotates the token on every use and two consumers of one chain would invalidate each other; the synced files remain the fallback when Etsy is unreachable.
 
-Etsy issues a new refresh token on every refresh, but an earlier one keeps working until its own ~90-day expiry. The job does not write the rotated token back, so the `ETSY_REFRESH_TOKEN` secret stops working about 90 days after you created it. When the job starts failing with a token error, run `npm run auth:etsy` locally and `gh secret set ETSY_REFRESH_TOKEN < <(grep ^ETSY_REFRESH_TOKEN= .env.local | cut -d= -f2-)`.
+Etsy issues a new refresh token every time one is used, and a token that sits unused goes stale, so a token stored once in a secret stops working after a while. The workflow therefore carries the rotated token from run to run in the Actions cache (`scripts/etsy-token-cache.ts`): each run starts from the last run's token and saves the new one, even if the sync fails afterwards. The `ETSY_REFRESH_TOKEN` secret is only the starting point. If the cache is ever empty (evicted, or the repo had no runs for a week) the job falls back to the secret, and if the secret is replaced the job uses the new one.
 
+When the job fails with `refresh_token is invalid`, run `npm run auth:etsy` locally and replace the secret: `gh secret set ETSY_REFRESH_TOKEN < <(grep ^ETSY_REFRESH_TOKEN= .env.local | cut -d= -f2-)`. Then re-run the workflow from the Actions tab.
+
+## Turning a combination off
+
+Switching a style/color/size off on Etsy (the offering's on/off toggle) writes `"enabled": false` on that variation in `synced.ts` at the next sync, and the shop stops offering it. A stock count of 0 does not: pieces are made to order, and Etsy reports "not stocked" as 0, so only the toggle counts.

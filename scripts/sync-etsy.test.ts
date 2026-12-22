@@ -207,7 +207,7 @@ describe("happy path", () => {
     assert.equal(synced.state, "active");
     assert.deepEqual(synced.variations, [
       { productId: 1, options: { "Primary color": "Sage", Size: "S" }, priceCents: 3200, quantity: 5 },
-      { productId: 2, options: { "Primary color": "Sage", Size: "M" }, priceCents: 3400, quantity: 0 },
+      { productId: 2, options: { "Primary color": "Sage", Size: "M" }, priceCents: 3400, quantity: 0, enabled: false },
     ]);
     assert.deepEqual(
       synced.images,

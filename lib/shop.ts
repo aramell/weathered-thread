@@ -32,7 +32,8 @@ type Cell = { priceCents: number };
  * Fold active listings' variations into garment types -> colors -> sizes. Every combination a
  * listing lists is orderable at its price (the lowest across listings), whatever Etsy's
  * quantity says: pieces are made to order, so Etsy's stock count says nothing about whether
- * one can be made. A variation missing Style, Primary color or Size throws, naming the listing.
+ * one can be made. The exception is a combination the owner switched off on Etsy
+ * (`enabled: false`), which is left out. A variation missing Style, Primary color or Size throws, naming the listing.
  */
 export function buildShop(listings: readonly CatalogEntry[]): Shop {
   // style name -> color name -> size name -> merged cell; Map keeps Etsy's first-appearance order.
@@ -41,6 +42,7 @@ export function buildShop(listings: readonly CatalogEntry[]): Shop {
   for (const listing of listings) {
     if (listing.state !== "active" || listing.variations.length === 0) continue;
     for (const variation of listing.variations) {
+      if (variation.enabled === false) continue;
       const { Style: style, "Primary color": color, Size: size } = variation.options;
       for (const [axis, value] of [["Style", style], ["Primary color", color], ["Size", size]] as const) {
         if (!value) {

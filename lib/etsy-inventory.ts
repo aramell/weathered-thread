@@ -19,8 +19,14 @@ export type SyncedVariation = {
    */
   optionIds?: readonly { propertyId: number; valueId: number }[];
   priceCents: number;
-  /** 0 when the offering is disabled. */
+  /** 0 when the offering is disabled. Etsy also reports a made-to-order piece as 0, so this alone says nothing about availability. */
   quantity: number;
+  /**
+   * `false` when the owner switched this combination off on Etsy; absent means on. This, not
+   * `quantity`, decides whether the shop offers it: pieces are made to order, so a stock count of
+   * 0 does not make a combination unavailable.
+   */
+  enabled?: false;
 };
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
@@ -99,6 +105,7 @@ export function parseInventory(body: unknown, what: string): SyncedVariation[] {
       ...(idsComplete && optionIds.length > 0 ? { optionIds } : {}),
       priceCents: moneyToCents(offering.price, `${what} product ${productId}`),
       quantity: offering.is_enabled === false ? 0 : expectCount(offering.quantity, `${what} product ${productId} quantity`),
+      ...(offering.is_enabled === false ? { enabled: false as const } : {}),
     });
   }
   return variations;
