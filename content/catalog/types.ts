@@ -29,6 +29,8 @@ export type AuthoredPhoto = {
   readonly height: number;
   /** What the photo shows, for screen readers. */
   readonly alt: string;
+  /** Etsy's id for this image; `npm run sync:photos` matches photos by it, so alt text follows a photo that moves. */
+  readonly etsyImage?: string;
 };
 
 /** A listing as the merge in `{slug}/index.ts` produces it: every synced field plus every authored field. */
