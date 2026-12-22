@@ -49,6 +49,21 @@ const base = [
 ];
 
 describe("buildShop", () => {
+  it("leaves out a combination the owner switched off on Etsy, but keeps one that is only out of stock", () => {
+    const off: Variation = { ...v(7, "Heavyweight Tee", "Ivory", "L", 3200, 0), enabled: false };
+    const shop = buildShop([entry("logo", [...base, off])]);
+    assert.deepEqual(shop.garmentTypes[0].colors[0].sizes.map((s) => s.name), ["S", "M"], "switched-off L is not offered");
+
+    const outOfStock = buildShop([entry("logo", [...base, v(9, "Heavyweight Tee", "Ivory", "L", 3200, 0)])]);
+    assert.deepEqual(outOfStock.garmentTypes[0].colors[0].sizes.map((s) => s.name), ["S", "M", "L"], "quantity 0 stays orderable");
+  });
+
+  it("does not let a switched-off cheaper combination set the price", () => {
+    const cheap: Variation = { ...v(10, "Heavyweight Tee", "Ivory", "S", 2000, 3), enabled: false };
+    const shop = buildShop([entry("logo", [cheap, ...base])]);
+    assert.equal(shop.garmentTypes[0].colors[0].sizes[0].priceCents, 3200);
+  });
+
   it("happy path: styles in Etsy order, authored color order, sizes ordered, lowest in-stock prices", () => {
     const shop = buildShop([entry("logo", base)]);
     assert.deepEqual(shop.garmentTypes.map((t) => t.slug), ["heavyweight-tee", "long-sleeve-tee"]);

@@ -1,6 +1,7 @@
 # Keeps content/catalog/*/synced.ts in step with Etsy. Runs the same `npm run sync:etsy` you run
 # locally; if the synced files changed, commits them to main, which triggers a Vercel deploy.
-# Needs repo secrets ETSY_API_KEY and ETSY_REFRESH_TOKEN (see content/catalog/README.md).
+# Needs repo secrets ETSY_API_KEY and ETSY_REFRESH_TOKEN (see content/catalog/README.md); the rotated
+# token is carried between runs in the Actions cache.
 name: Sync Etsy catalog
 
 on:
@@ -35,13 +36,41 @@ jobs:
       # Vercel installs with `npm install` too.
       - run: npm install --no-audit --no-fund
 
+      # Etsy rotates the refresh token on every use, and one that sits unused goes stale, so the
+      # secret alone stops working after a while. Carry the rotated token from run to run in the
+      # Actions cache; scripts/etsy-token-cache.ts falls back to the secret if the cache is empty
+      # or the secret was replaced (re-run `npm run auth:etsy`, then `gh secret set ETSY_REFRESH_TOKEN`).
+      - name: Restore the Etsy refresh token
+        uses: actions/cache/restore@v4
+        with:
+          path: .etsy-token-cache
+          key: etsy-token-${{ github.run_id }}
+          restore-keys: etsy-token-
+      - name: Pick the Etsy refresh token
+        env:
+          ETSY_REFRESH_TOKEN_SEED: ${{ secrets.ETSY_REFRESH_TOKEN }}
+        run: npx tsx scripts/etsy-token-cache.ts restore
+
       # Fails the job (and GitHub emails you) on any Etsy/token error; nothing is committed then.
       # The sync also rewrites ETSY_REFRESH_TOKEN into a throwaway, gitignored .env.local here.
+      # ETSY_REFRESH_TOKEN itself comes from the step above (via GITHUB_ENV).
       - name: Sync from Etsy
         env:
           ETSY_API_KEY: ${{ secrets.ETSY_API_KEY }}
-          ETSY_REFRESH_TOKEN: ${{ secrets.ETSY_REFRESH_TOKEN }}
         run: npm run sync:etsy
+
+      # Even when the sync fails later, Etsy already rotated the token: keep the new one.
+      - name: Save the Etsy refresh token
+        if: always()
+        env:
+          ETSY_REFRESH_TOKEN_SEED: ${{ secrets.ETSY_REFRESH_TOKEN }}
+        run: npx tsx scripts/etsy-token-cache.ts save
+      - name: Cache the Etsy refresh token
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .etsy-token-cache
+          key: etsy-token-${{ github.run_id }}
 
       - name: Check the catalog and types
         run: |
