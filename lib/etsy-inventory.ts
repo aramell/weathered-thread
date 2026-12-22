@@ -1,7 +1,6 @@
 /**
  * etsy-inventory — turns Etsy's `GET /listings/{id}/inventory` response into per-variation
- * rows. Shared by the manual catalog sync (`scripts/sync-etsy.ts`) and the live read at request
- * time (`lib/etsy-live.ts`), so both agree on what a purchasable combination is. Pure: no I/O.
+ * rows, for the catalog sync (`scripts/sync-etsy.ts`). Pure: no I/O.
  */
 
 /** A response that does not have the shape Etsy documents. */
@@ -109,11 +108,4 @@ export function parseInventory(body: unknown, what: string): SyncedVariation[] {
     });
   }
   return variations;
-}
-
-/** Listing price as Etsy shows it: the lowest price still on offer. */
-export function livePrice(variations: readonly SyncedVariation[], fallbackCents: number): number {
-  const inStock = variations.filter((variation) => variation.quantity > 0);
-  const pool = inStock.length > 0 ? inStock : variations;
-  return pool.length > 0 ? Math.min(...pool.map((variation) => variation.priceCents)) : fallbackCents;
 }

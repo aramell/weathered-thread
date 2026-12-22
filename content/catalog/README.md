@@ -84,7 +84,7 @@ Re-running the sync only ever rewrites `synced.ts`; `authored.ts` and `index.ts`
 
 ## Automatic sync
 
-`.github/workflows/sync-etsy.yml` runs `npm run sync:etsy` every 6 hours (and on demand from the Actions tab), then commits any change to `content/catalog/` to `main`; the push triggers the Vercel deploy. It needs two repo secrets, `ETSY_API_KEY` and `ETSY_REFRESH_TOKEN`, set with `gh secret set`. Live inventory at request time (`lib/etsy-live.ts`) uses its own refresh token, `ETSY_LIVE_REFRESH_TOKEN` in Vercel, because Etsy rotates the token on every use and two consumers of one chain would invalidate each other; the synced files remain the fallback when Etsy is unreachable.
+`.github/workflows/sync-etsy.yml` runs `npm run sync:etsy` every 6 hours (and on demand from the Actions tab), then commits any change to `content/catalog/` to `main`; the push triggers the Vercel deploy. It needs two repo secrets, `ETSY_API_KEY` and `ETSY_REFRESH_TOKEN`, set with `gh secret set`. The site itself never calls Etsy: it only reads the committed files.
 
 Etsy issues a new refresh token every time one is used, and a token that sits unused goes stale, so a token stored once in a secret stops working after a while. The workflow therefore carries the rotated token from run to run in the Actions cache (`scripts/etsy-token-cache.ts`): each run starts from the last run's token and saves the new one, even if the sync fails afterwards. The `ETSY_REFRESH_TOKEN` secret is only the starting point. If the cache is ever empty (evicted, or the repo had no runs for a week) the job falls back to the secret, and if the secret is replaced the job uses the new one.
 
