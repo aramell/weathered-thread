@@ -31,6 +31,19 @@ describe("buildMotifs", () => {
     assert.equal(motif.story, "A wave.");
   });
 
+  it("shows the from-price of what the shop sells, not Etsy's headline price that counts held-back youth styles", () => {
+    const variation = (productId: number, style: string, priceCents: number) => ({
+      productId,
+      options: { Style: style, "Primary color": "Ivory", Size: "S" },
+      priceCents,
+      quantity: 1,
+    });
+    const [motif] = buildMotifs([
+      entry({ priceCents: 2800, variations: [variation(1, "Youth Tee", 2800), variation(2, "Heavyweight Tee", 3200)] }),
+    ]);
+    assert.equal(motif.priceCents, 3200);
+  });
+
   it("falls back to an empty description for a listing synced before the field existed", () => {
     const [motif] = buildMotifs([entry({ description: undefined })]);
     assert.equal(motif.description, "");

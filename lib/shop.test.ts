@@ -7,7 +7,7 @@ import { describe, it } from "node:test";
 
 import type { CatalogEntry } from "@/content/catalog/types";
 
-import { buildMotifShops, buildShop } from "./shop";
+import { buildMotifShops, buildShop, STYLES_NOT_OFFERED } from "./shop";
 import { derivePicker, getColor, getGarmentType, priceLabel } from "./shop-types";
 
 type Variation = CatalogEntry["variations"][number];
@@ -56,6 +56,13 @@ describe("buildShop", () => {
 
     const outOfStock = buildShop([entry("logo", [...base, v(9, "Heavyweight Tee", "Ivory", "L", 3200, 0)])]);
     assert.deepEqual(outOfStock.garmentTypes[0].colors[0].sizes.map((s) => s.name), ["S", "M", "L"], "quantity 0 stays orderable");
+  });
+
+  it("does not offer a style held back in STYLES_NOT_OFFERED, and it does not set the price", () => {
+    const youth: Variation = v(11, "Youth Tee", "Ivory", "S", 2800, 5);
+    const shop = buildShop([entry("logo", [youth, ...base])]);
+    assert.deepEqual(shop.garmentTypes.map((t) => t.slug), ["heavyweight-tee", "long-sleeve-tee"]);
+    assert.ok(STYLES_NOT_OFFERED.has("Youth Tee"));
   });
 
   it("does not let a switched-off cheaper combination set the price", () => {

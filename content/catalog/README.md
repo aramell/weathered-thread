@@ -94,3 +94,7 @@ When the job fails with `refresh_token is invalid`, run `npm run auth:etsy` loca
 ## Turning a combination off
 
 Switching a style/color/size off on Etsy (the offering's on/off toggle) writes `"enabled": false` on that variation in `synced.ts` at the next sync, and the shop stops offering it. A stock count of 0 does not: pieces are made to order, and Etsy reports "not stocked" as 0, so only the toggle counts.
+
+## Styles held back from the shop
+
+Etsy can list a style the site isn't ready to sell. `STYLES_NOT_OFFERED` in `lib/shop.ts` names those by their exact Etsy style name; they stay in `synced.ts` but never reach the shop, the bag or the "from" prices. It currently holds `Youth Tee` and `Youth Hoodie`. To start selling one, delete it from that set, add its price to `lib/price-chart.test.ts`, its copy to `lib/shop-presentation.ts`, and its sizes to `SIZE_ORDER` in `lib/shop.ts` if it needs XS or XL (only S, M and L are offered today).
