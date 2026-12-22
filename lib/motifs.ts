@@ -7,6 +7,7 @@ import "server-only";
 
 import type { CatalogEntry } from "@/content/catalog/types";
 import { getListings } from "./catalog";
+import { buildShop } from "./shop";
 import type { Motif } from "./motif-types";
 
 /**
@@ -28,15 +29,21 @@ export function buildMotifs(listings: readonly CatalogEntry[]): Motif[] {
   return listings
     .filter((listing) => listing.state === "active")
     .sort((a, b) => b.createdTimestamp - a.createdTimestamp || a.slug.localeCompare(b.slug))
-    .map(({ slug, priceCents, motifName, story, description, collection, photos }) => ({
-      slug,
-      name: motifName,
-      priceCents,
-      story,
-      description: withoutEtsyWording(description ?? ""),
-      collection,
-      images: photos.map(({ src, width, height, alt }) => ({ url: src, width, height, alt })),
-    }));
+    .map((listing) => {
+      const { slug, motifName, story, description, collection, photos } = listing;
+      // "From" price of what the shop actually sells, not Etsy's headline price, which also counts styles held back (youth).
+      const shop = buildShop([listing]);
+      const priceCents = shop.garmentTypes.length > 0 ? Math.min(...shop.garmentTypes.map((type) => type.priceCents)) : listing.priceCents;
+      return {
+        slug,
+        name: motifName,
+        priceCents,
+        story,
+        description: withoutEtsyWording(description ?? ""),
+        collection,
+        images: photos.map(({ src, width, height, alt }) => ({ url: src, width, height, alt })),
+      };
+    });
 }
 
 /** From the synced files only: names, photos and stories, for static params and metadata. */

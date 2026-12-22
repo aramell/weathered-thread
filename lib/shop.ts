@@ -24,6 +24,13 @@ export const COLOR_STYLE_RULES: Record<string, readonly string[]> = {
   Bay: ["Heavyweight Tee"],
 };
 
+/**
+ * Styles Etsy lists that the shop does not sell yet, by exact Etsy style name. To start selling
+ * one, delete its line here, then add its price to `lib/price-chart.test.ts` and its copy to
+ * `lib/shop-presentation.ts`. Youth is held back until there are youth photos and a chart price.
+ */
+export const STYLES_NOT_OFFERED: ReadonlySet<string> = new Set(["Youth Tee", "Youth Hoodie"]);
+
 const colorOffered = (color: string, style: string): boolean => COLOR_STYLE_RULES[color]?.includes(style) ?? true;
 
 type Cell = { priceCents: number };
@@ -43,6 +50,7 @@ export function buildShop(listings: readonly CatalogEntry[]): Shop {
     if (listing.state !== "active" || listing.variations.length === 0) continue;
     for (const variation of listing.variations) {
       if (variation.enabled === false) continue;
+      if (STYLES_NOT_OFFERED.has(variation.options.Style ?? "")) continue;
       const { Style: style, "Primary color": color, Size: size } = variation.options;
       for (const [axis, value] of [["Style", style], ["Primary color", color], ["Size", size]] as const) {
         if (!value) {
