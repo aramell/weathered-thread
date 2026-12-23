@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ComfortColorsSection from "@/components/comfort-colors-section";
 import ProductPickerShell from "@/components/product-picker-shell";
+import ReviewsSection from "@/components/reviews-section";
 import { getCollection } from "@/lib/collections";
 import { getMotifs, getMotif } from "@/lib/motifs";
 import { jsonLdScript, motifPath, productJsonLd } from "@/lib/seo";
@@ -68,6 +69,7 @@ export default async function MotifGarmentPage({
         backLabel="Back to Collection"
       />
       <div className="mx-auto w-full max-w-xl px-gutter-mobile md:px-gutter-desktop">
+        <ReviewsSection motif={motif} />
         <ComfortColorsSection />
       </div>
     </>

@@ -4,7 +4,7 @@
  * Reads the human-owned manifest `content/catalog/listings.json`
  * (motif slug -> Etsy listing_id), fetches each listing (`getListing`) and its
  * per-variation inventory (`getListingInventory`, OAuth `listings_r`) and photos
- * (`getListingImages`, public) from Etsy Open API v3, and writes `content/catalog/{slug}/synced.ts`. Run with
+ * (`getListingImages`, public) and reviews (`getReviewsByListing`, public) from Etsy Open API v3, and writes `content/catalog/{slug}/synced.ts`. Run with
  * `npm run sync:etsy`; it is never part of `next build` and the site never
  * calls Etsy at build or request time.
  *
@@ -30,15 +30,19 @@ import {
   parseInventory,
   type SyncedVariation,
 } from "../lib/etsy-inventory";
+import { newestFirst, parseReviews, type SyncedReview } from "../lib/etsy-reviews";
 import { clientIdFromApiKey, OAuthError, refreshAccessToken, upsertEnvVar } from "./etsy-oauth";
 
-export type { SyncedVariation };
+export type { SyncedReview, SyncedVariation };
 
 const execFileAsync = promisify(execFile);
 
 const API_BASE = "https://openapi.etsy.com/v3/application";
 const SLUG_PATTERN = /^[a-z0-9-]+$/;
 const REQUEST_TIMEOUT_MS = 30_000;
+const REVIEWS_PAGE_SIZE = 100;
+/** Stops a misbehaving `count` from paging forever; a design with this many reviews would be a good problem. */
+const MAX_REVIEWS = 2_000;
 
 export class SyncError extends EtsyDataError {}
 
@@ -73,6 +77,11 @@ export type SyncedListing = {
   createdTimestamp: number;
   variations: readonly SyncedVariation[];
   images: readonly SyncedImage[];
+  /**
+   * The listing's Etsy reviews, newest first (no buyer names: Etsy does not give them).
+   * Optional because a hidden design Etsy no longer serves keeps its old synced.ts, which predates this field.
+   */
+  reviews?: readonly SyncedReview[];
 };
 
 export type SyncDeps = {
@@ -267,6 +276,19 @@ async function fetchImages(deps: SyncDeps, apiKey: string, slug: string, listing
     });
 }
 
+/** Public endpoint (API key only): every review of the listing, newest first. */
+async function fetchReviews(deps: SyncDeps, apiKey: string, slug: string, listingId: number): Promise<SyncedReview[]> {
+  const what = `listing "${slug}" (${listingId}) GET /listings/${listingId}/reviews`;
+  const all: SyncedReview[] = [];
+  for (let offset = 0; offset < MAX_REVIEWS; offset += REVIEWS_PAGE_SIZE) {
+    const body = await etsyGet(deps, apiKey, `/listings/${listingId}/reviews?limit=${REVIEWS_PAGE_SIZE}&offset=${offset}`, what);
+    const page = parseReviews(body, what);
+    all.push(...page.reviews);
+    if (page.reviews.length === 0 || all.length >= page.total) break;
+  }
+  return all.map((review) => ({ ...review, text: decodeEntities(review.text) })).sort(newestFirst);
+}
+
 async function fetchListing(
   deps: SyncDeps,
   apiKey: string,
@@ -294,6 +316,7 @@ async function fetchListing(
     createdTimestamp: expectCount(listing.created_timestamp, `${listingWhat} created_timestamp`),
     variations: await fetchVariations(deps, apiKey, accessToken, slug, listingId),
     images: await fetchImages(deps, apiKey, slug, listingId),
+    reviews: await fetchReviews(deps, apiKey, slug, listingId),
   };
 }
 

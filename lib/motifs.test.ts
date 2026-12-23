@@ -44,6 +44,28 @@ describe("buildMotifs", () => {
     assert.equal(motif.priceCents, 3200);
   });
 
+  it("has no rating and no reviews for a design Etsy has none for, or whose synced file predates reviews", () => {
+    for (const reviews of [undefined, []]) {
+      const [motif] = buildMotifs([entry({ reviews })]);
+      assert.equal(motif.rating, null);
+      assert.deepEqual(motif.reviews, []);
+    }
+  });
+
+  it("rates over every review but lists only those with words, newest first", () => {
+    const [motif] = buildMotifs([
+      entry({
+        reviews: [
+          { rating: 5, text: "", createdTimestamp: 300 },
+          { rating: 4, text: "Newer words.", createdTimestamp: 200 },
+          { rating: 4, text: "Older words.", createdTimestamp: 100 },
+        ],
+      }),
+    ]);
+    assert.deepEqual(motif.rating, { average: 4.3, count: 3 });
+    assert.deepEqual(motif.reviews.map((review) => review.text), ["Newer words.", "Older words."]);
+  });
+
   it("falls back to an empty description for a listing synced before the field existed", () => {
     const [motif] = buildMotifs([entry({ description: undefined })]);
     assert.equal(motif.description, "");

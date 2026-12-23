@@ -74,6 +74,23 @@ function imagesBody() {
   return { count: 2, results: [image(20, 2, { alt_text: "Back &amp; side" }), image(10, 1)] };
 }
 
+/** A page of reviews as Etsy returns them, buyer id and photo included, which the sync must drop. */
+function reviewsBody(count = 2) {
+  const review = (rating: number, text: string, created: number) => ({
+    shop_id: 1,
+    listing_id: 111,
+    buyer_user_id: 99887766,
+    rating,
+    review: text,
+    language: "en",
+    image_url_fullxfull: "https://i.etsystatic.com/isla/abc/il_fullxfull.1.jpg",
+    created_timestamp: created,
+    create_timestamp: created,
+  });
+  // Deliberately oldest first: the sync must put the newest first.
+  return { count, results: [review(4, "Great fit &amp; soft.\r\nWill buy again.", 1000), review(5, "", 2000)].slice(0, count) };
+}
+
 function deps(overrides: Partial<SyncDeps> = {}): SyncDeps {
   return {
     apiKey: KEY,
@@ -109,6 +126,7 @@ function stubListing(id: number, overrides: Record<string, unknown> = {}) {
   stubs.set(`/listings/${id}`, { body: listingBody(id, overrides) });
   stubs.set(`/listings/${id}/inventory`, { body: inventoryBody() });
   stubs.set(`/listings/${id}/images`, { body: imagesBody() });
+  stubs.set(`/listings/${id}/reviews?limit=100&offset=0`, { body: reviewsBody() });
 }
 
 async function writeManifest(manifest: unknown) {
@@ -185,7 +203,7 @@ describe("happy path", () => {
 
     assert.deepEqual(result.written, ["content/catalog/pickleball/synced.ts", "content/catalog/beach-day/synced.ts"]);
     const apiCalls = calls.filter((c) => c.key !== null);
-    assert.equal(apiCalls.length, 6, "listing + inventory + images per listing");
+    assert.equal(apiCalls.length, 8, "listing + inventory + images + reviews per listing");
     assert.ok(apiCalls.every((c) => c.key === KEY));
     assert.equal(tokenCalls.length, 1);
     assert.equal(await fs.readFile(authored, "utf8"), "// human-edited\n");
@@ -433,6 +451,59 @@ describe("image failures write nothing", () => {
     ] as [Stub, RegExp][]) {
       stubListing(111);
       stubs.set("/listings/111/images", stub);
+      await assertRejects(runSync(deps()), pattern);
+    }
+    assert.equal(await exists(syncedPath("pickleball")), false);
+  });
+});
+
+describe("reviews", () => {
+  const syncedReviews = async () => {
+    const text = await fs.readFile(syncedPath("pickleball"), "utf8");
+    return (JSON.parse(text.match(/export const synced = (\{[\s\S]*\}) as const;/)?.[1] ?? "null") as SyncedListing).reviews;
+  };
+
+  it("keeps rating, text and date, newest first, and nothing about the buyer", async () => {
+    await writeManifest({ pickleball: 111 });
+    stubListing(111);
+    await runSync(deps());
+    assert.deepEqual(await syncedReviews(), [
+      { rating: 5, text: "", createdTimestamp: 2000 },
+      { rating: 4, text: "Great fit & soft.\nWill buy again.", createdTimestamp: 1000 },
+    ]);
+    const text = await fs.readFile(syncedPath("pickleball"), "utf8");
+    assert.ok(!/99887766|buyer|il_fullxfull\.1\.jpg/.test(text), "no buyer id or buyer photo");
+  });
+
+  it("a listing with no reviews syncs an empty list", async () => {
+    await writeManifest({ pickleball: 111 });
+    stubListing(111);
+    stubs.set("/listings/111/reviews?limit=100&offset=0", { body: { count: 0, results: [] } });
+    await runSync(deps());
+    assert.deepEqual(await syncedReviews(), []);
+  });
+
+  it("pages through a listing's reviews until it has them all", async () => {
+    await writeManifest({ pickleball: 111 });
+    stubListing(111);
+    const one = (n: number) => ({ rating: 5, review: `r${n}`, created_timestamp: n });
+    stubs.set("/listings/111/reviews?limit=100&offset=0", { body: { count: 101, results: Array.from({ length: 100 }, (_, i) => one(i + 1)) } });
+    stubs.set("/listings/111/reviews?limit=100&offset=100", { body: { count: 101, results: [one(101)] } });
+    await runSync(deps());
+    const reviews = (await syncedReviews()) ?? [];
+    assert.equal(reviews.length, 101);
+    assert.equal(reviews[0].text, "r101");
+  });
+
+  it("HTTP errors and malformed bodies abort the run and write nothing", async () => {
+    await writeManifest({ pickleball: 111 });
+    for (const [stub, pattern] of [
+      [{ status: 500 }, /reviews: HTTP 500/],
+      [{ body: {} }, /expected results/],
+      [{ body: { count: 1, results: [{ rating: 9, created_timestamp: 1 }] } }, /not between 1 and 5/],
+    ] as [Stub, RegExp][]) {
+      stubListing(111);
+      stubs.set("/listings/111/reviews?limit=100&offset=0", stub);
       await assertRejects(runSync(deps()), pattern);
     }
     assert.equal(await exists(syncedPath("pickleball")), false);

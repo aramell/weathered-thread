@@ -14,6 +14,8 @@ const motif = (overrides: Partial<Motif> = {}): Motif => ({
   description: "Embroidered on Comfort Colors.",
   collection: "sea-isle",
   images: [{ url: "/images/designs/sic-wave/01.jpg", width: 1600, height: 1200, alt: "A tee" }],
+  rating: null,
+  reviews: [],
   ...overrides,
 });
 
@@ -77,6 +79,22 @@ describe("productJsonLd", () => {
       itemCondition: "https://schema.org/NewCondition",
       url: "https://www.weatheredthread.com/collections/sea-isle/sic-wave",
     });
+  });
+
+  it("has no rating until the design has a review", () => {
+    assert.ok(!("aggregateRating" in (productJsonLd(motif(), shop) ?? {})));
+  });
+
+  it("carries the rating the Etsy reviews add up to, but no individual reviews", () => {
+    const data = productJsonLd(motif({ rating: { average: 4.7, count: 3 } }), shop);
+    assert.deepEqual(data?.aggregateRating, {
+      "@type": "AggregateRating",
+      ratingValue: 4.7,
+      reviewCount: 3,
+      bestRating: 5,
+      worstRating: 1,
+    });
+    assert.ok(!("review" in (data ?? {})), "Etsy gives no buyer names, so no per-review author");
   });
 
   it("says nothing without a photo or anything to buy", () => {

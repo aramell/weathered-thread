@@ -7,6 +7,7 @@ import "server-only";
 
 import type { CatalogEntry } from "@/content/catalog/types";
 import { getListings } from "./catalog";
+import { newestFirst } from "./etsy-reviews";
 import { buildShop } from "./shop";
 import type { Motif } from "./motif-types";
 
@@ -31,6 +32,7 @@ export function buildMotifs(listings: readonly CatalogEntry[]): Motif[] {
     .sort((a, b) => b.createdTimestamp - a.createdTimestamp || a.slug.localeCompare(b.slug))
     .map((listing) => {
       const { slug, motifName, story, description, collection, photos } = listing;
+      const allReviews = listing.reviews ?? [];
       // "From" price of what the shop actually sells, not Etsy's headline price, which also counts styles held back (youth).
       const shop = buildShop([listing]);
       const priceCents = shop.garmentTypes.length > 0 ? Math.min(...shop.garmentTypes.map((type) => type.priceCents)) : listing.priceCents;
@@ -42,6 +44,11 @@ export function buildMotifs(listings: readonly CatalogEntry[]): Motif[] {
         description: withoutEtsyWording(description ?? ""),
         collection,
         images: photos.map(({ src, width, height, alt }) => ({ url: src, width, height, alt })),
+        rating:
+          allReviews.length > 0
+            ? { average: Math.round((allReviews.reduce((sum, review) => sum + review.rating, 0) / allReviews.length) * 10) / 10, count: allReviews.length }
+            : null,
+        reviews: allReviews.filter((review) => review.text !== "").sort(newestFirst),
       };
     });
 }
