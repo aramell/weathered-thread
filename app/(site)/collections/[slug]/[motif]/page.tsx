@@ -4,6 +4,7 @@ import ComfortColorsSection from "@/components/comfort-colors-section";
 import ProductPickerShell from "@/components/product-picker-shell";
 import { getCollection } from "@/lib/collections";
 import { getMotifs, getMotif } from "@/lib/motifs";
+import { jsonLdScript, motifPath, productJsonLd } from "@/lib/seo";
 import { getMotifShops } from "@/lib/shop";
 
 /**
@@ -27,6 +28,14 @@ export async function generateMetadata({
   return {
     title: `${motif.name} — Weathered Thread`,
     description: `Choose a garment for the ${motif.name} motif.`,
+    alternates: { canonical: motifPath(motif) },
+    // The first photo is what a shared link or a Pinterest pin shows.
+    openGraph: {
+      title: `${motif.name} — Weathered Thread`,
+      description: motif.story || `Choose a garment for the ${motif.name} motif.`,
+      url: motifPath(motif),
+      images: motif.images.slice(0, 1).map(({ url, width, height, alt }) => ({ url, width, height, alt })),
+    },
   };
 }
 
@@ -47,8 +56,11 @@ export default async function MotifGarmentPage({
     notFound();
   }
 
+  const jsonLd = productJsonLd(motif, shop);
+
   return (
     <>
+      {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />}
       <ProductPickerShell
         motif={motif}
         shop={shop}
