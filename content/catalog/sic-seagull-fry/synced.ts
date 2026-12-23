@@ -1645,5 +1645,12 @@ export const synced = {
       "height": 1254,
       "alt": ""
     }
+  ],
+  "reviews": [
+    {
+      "rating": 5,
+      "text": "Sea Isle City is one of my favorite places so when I saw this shirt, I just had to have it. It fits perfectly and the quality (comfort colors) is top tier. I will definitely be buying more!",
+      "createdTimestamp": 1797879286
+    }
   ]
 } as const;

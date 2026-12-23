@@ -1645,5 +1645,6 @@ export const synced = {
       "height": 1254,
       "alt": ""
     }
-  ]
+  ],
+  "reviews": []
 } as const;
