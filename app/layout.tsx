@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Anton, Fraunces, IBM_Plex_Mono, Libre_Franklin } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { SITE_ORIGIN } from "@/lib/site";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -34,6 +35,8 @@ const anton = Anton({
 });
 
 export const metadata: Metadata = {
+  // Makes every relative url in page metadata (canonical links, share images) a full www url.
+  metadataBase: new URL(SITE_ORIGIN),
   title: "Weathered Thread — Made to Remember. Stitched in.",
   description: "Embroidered apparel for the towns worth remembering.",
 };
