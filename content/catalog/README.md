@@ -82,6 +82,12 @@ Re-running the sync only ever rewrites `synced.ts`; `authored.ts` and `index.ts`
 
 `motifName` is deliberately not called `name`: the synced Etsy title is `name`, and the merge must not shadow it. Which one the site displays is decided where it is rendered.
 
+## Reviews follow Etsy automatically
+
+`sync:etsy` also copies each listing's Etsy reviews into `synced.reviews` (rating, text and date, newest first). A design page shows a "What customers say" section once the design has a review, and its search-engine markup carries the average rating. Nothing is typed by hand: a review appears after the next sync, and a review Etsy removes disappears.
+
+Etsy does not give buyer names, so each review is credited "Etsy buyer" and a month, and the markup carries only the rating, not individual reviews. Buyer ids and buyer photos are not stored. A rating left without words counts toward the average but is not listed. A design with no reviews shows no section and no rating.
+
 ## Automatic sync
 
 `.github/workflows/sync-etsy.yml` runs `npm run sync:etsy` every 6 hours (and on demand from the Actions tab), then commits any change to `content/catalog/` to `main`; the push triggers the Vercel deploy. It needs two repo secrets, `ETSY_API_KEY` and `ETSY_REFRESH_TOKEN`, set with `gh secret set`. The site itself never calls Etsy: it only reads the committed files.

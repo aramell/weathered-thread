@@ -45,6 +45,20 @@ export function productJsonLd(motif: Motif, shop: Shop): Record<string, unknown>
     image: motif.images.map((image) => absoluteUrl(image.url)),
     url: absoluteUrl(motifPath(motif)),
     brand: { "@type": "Brand", name: BRAND_NAME },
+    // Real Etsy reviews only. Individual `review` entries are left out: Google wants a named
+    // author on each, and Etsy does not give buyer names, so the page shows the reviews and the
+    // markup carries the rating they add up to.
+    ...(motif.rating
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: motif.rating.average,
+            reviewCount: motif.rating.count,
+            bestRating: 5,
+            worstRating: 1,
+          },
+        }
+      : {}),
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "USD",
