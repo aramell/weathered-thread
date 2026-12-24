@@ -7,6 +7,12 @@
 export const MAX_QUANTITY = 10;
 /** Flat US shipping, charged once per order however many pieces it holds. */
 export const SHIPPING_CENTS = 599;
+/** Orders with a subtotal over this ship free ($100.00 exactly still pays shipping). */
+export const FREE_SHIPPING_OVER_CENTS = 10_000;
+
+/** What shipping costs for an order with this subtotal: the flat rate, or nothing over $100. */
+export const shippingCents = (subtotalCents: number): number =>
+  subtotalCents > FREE_SHIPPING_OVER_CENTS ? 0 : SHIPPING_CENTS;
 /** Bounds what a hand-edited or runaway store can make the server resolve. */
 export const MAX_LINES = 20;
 const MAX_FIELD_LENGTH = 100;

@@ -137,14 +137,16 @@ export function describeOrder(order: SquareOrder, payment: SquarePayment): { sub
 
   const text = [
     ...(outsideUs
-      ? [`!! SHIPS OUTSIDE THE US (${country}) — the buyer paid the flat US shipping rate. Contact them before making this.`, ""]
+      ? [`!! SHIPS OUTSIDE THE US (${country}) — the order was priced for US shipping. Contact them before making this.`, ""]
       : []),
     `Order ${order.id ?? payment.order_id ?? "?"} · Payment ${payment.id ?? "?"}`,
     "",
     "Make:",
     ...lines.map((line) => `${line.quantity ?? "?"} × ${line.name ?? "?"}  (${money(line.total_money)})`),
     "",
-    ...(order.service_charges ?? []).map((charge) => `${charge.name ?? "Charge"}: ${money(charge.applied_money)}`),
+    ...((order.service_charges ?? []).length > 0
+      ? (order.service_charges ?? []).map((charge) => `${charge.name ?? "Charge"}: ${money(charge.applied_money)}`)
+      : ["Shipping: free (over $100)"]),
     `Total: ${total}`,
     "",
     "Ship to:",

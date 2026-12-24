@@ -12,6 +12,7 @@ import {
   removeItem,
   serializeCart,
   setQuantity,
+  shippingCents,
   type Cart,
   type CartPick,
   type ResolvedPick,
@@ -165,6 +166,13 @@ describe("priceCart", () => {
     assert.deepEqual(priced.lines.map((line) => line.status), ["ok", "unavailable"]);
     assert.equal(priced.subtotalCents, 3600);
     assert.equal(priced.hasUnavailable, true);
+  });
+
+  it("charges flat $5.99 shipping up to and including $100.00, and nothing over it", () => {
+    assert.equal(shippingCents(0), 599);
+    assert.equal(shippingCents(9999), 599);
+    assert.equal(shippingCents(10_000), 599);
+    assert.equal(shippingCents(10_001), 0);
   });
 
   it("prices an empty bag at zero", () => {

@@ -23,6 +23,7 @@ export function sitemapPaths(motifs: readonly Pick<Motif, "collection" | "slug">
     ...withDesigns.map((collection) => `/collections/${collection.slug}`),
     ...motifs.map(motifPath),
     "/about",
+    "/shipping-returns",
   ];
 }
 

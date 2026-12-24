@@ -278,6 +278,12 @@ export default function ProductPickerShell({ motif, shop, backHref, backLabel }:
                     );
                   })}
                 </div>
+                <p className="mt-2 font-body text-body-sm">
+                  Not sure about size? We exchange sizes within 14 days of delivery.{" "}
+                  <Link href="/shipping-returns" className="underline underline-offset-2">
+                    How exchanges work
+                  </Link>
+                </p>
               </div>
             )}
 
@@ -370,6 +376,13 @@ export default function ProductPickerShell({ motif, shop, backHref, backLabel }:
               for a roomier feel. Full measurements by size are on the way; reach out before
               ordering if you have questions about fit.
             </p>
+            <p className="mt-3 font-body text-body-sm">
+              If the size isn&apos;t right, we&apos;ll exchange it within 14 days of delivery, as
+              long as the piece is unworn and unwashed.{" "}
+              <Link href="/shipping-returns" className="underline underline-offset-2">
+                How exchanges work
+              </Link>
+            </p>
           </section>
 
           <section className="py-6" aria-labelledby={careHeadingId}>
@@ -394,11 +407,42 @@ export default function ProductPickerShell({ motif, shop, backHref, backLabel }:
             >
               Shipping &amp; Returns
             </h2>
-            {/* TODO: unconfirmed placeholder — replace with confirmed shipping/returns policy before launch. */}
+            {/* Policy confirmed with the owner 2026-12-23 and kept consistent with the Etsy shop
+                (made to order, 5–7 day processing, no returns, exchanges within 14 days). */}
             <p className="font-body text-body-sm">
-              Orders ship within 7–10 business days of purchase. Returns and exchanges are
-              accepted within 30 days of delivery on unworn, unwashed pieces. Exact shipping
-              timelines and the full returns policy are still being finalized.
+              Every piece is made to order and embroidered just for you. Orders ship within 5–7
+              business days, and most arrive about 5–7 days after that. During busy times and
+              holidays, processing may take a little longer. Shipping is a flat $5.99 per order,
+              and free on orders over $100. Every order ships with tracking, and we only ship
+              within the US right now. If a package is lost or arrives damaged, we&apos;ll
+              reship it.
+            </p>
+            <p className="mt-3 font-body text-body-sm">
+              Because each piece is made to order, we don&apos;t accept returns. If the size
+              isn&apos;t right, we&apos;ll exchange it for a different size within 14 days of
+              delivery, as long as the piece is unworn and unwashed. Please email us before
+              sending anything back. Return shipping for a size exchange is on you.
+            </p>
+            <p className="mt-3 font-body text-body-sm">
+              If something is wrong on our end, like a defect, damage, or the wrong item, send us
+              a photo within 14 days of delivery and we&apos;ll make it right, and we cover the
+              shipping.
+            </p>
+            <p className="mt-3 font-body text-body-sm">
+              Need to change or cancel an order? Email us right away and we&apos;ll do our best
+              to accommodate, though we can&apos;t guarantee it.
+            </p>
+            <p className="mt-3 font-body text-body-sm">
+              Questions, custom requests, gift orders or wholesale? Write to{" "}
+              <a className="underline" href="mailto:hello@weatheredthread.com">
+                hello@weatheredthread.com
+              </a>
+              . We aim to reply within 24 hours.
+            </p>
+            <p className="mt-3 font-body text-body-sm">
+              <Link href="/shipping-returns" className="underline underline-offset-2">
+                Read the full shipping &amp; returns policy
+              </Link>
             </p>
           </section>
         </div>
