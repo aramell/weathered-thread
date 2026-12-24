@@ -214,3 +214,17 @@ Code chunk only (app, components, lib, scripts, config). `content/`, `_bmad-outp
 - Etsy-specific copy now shows on the Square-checkout product page. Synced descriptions say "Choose from the listing options" and "Don't see what you want? Send a message!", which point at Etsy's variation dropdown and messaging. [lib/motifs.ts, components/product-picker-shell.tsx] Needs an owner decision: strip at sync time, rewrite the Etsy listings, or author overrides. Severity medium.
 - Description layout: it renders directly under `motif.story` and opens with an all-caps title and tagline that repeat the product name and overlap the story. "THE DETAILS" and "CHOOSE YOUR PIECE" render as plain paragraphs, and the same boilerplate appears on every product. [components/product-picker-shell.tsx:341] Needs a design call, and the PR test plan already has an open item to check a long description on the preview. Severity medium.
 - Paragraph split and render have no test and the repo has no component test setup. Cheapest fix is to extract the split into a pure helper in `lib/motifs.ts` and test it in `lib/motifs.test.ts`. [components/product-picker-shell.tsx:341-346] Severity low.
+
+## Deferred from: Dec 2026 brand consistency brief (2026-12-24)
+
+- source_spec: none
+  summary: Bring homepage, About, Sea Isle City and product wording and photos in line with the Etsy brand story, including the nautical map collection picture.
+  evidence: Split from the Dec 2026 brand consistency brief; ships independently of the signup fix. Waiting on the owner's new About picture and which photo it replaces.
+
+- source_spec: none
+  summary: Add Custom Embroidery and Contact pages, and update the nav and footer to link them and the social accounts.
+  evidence: Split from the Dec 2026 brand consistency brief; the pages must exist before the nav links do. Waiting on the owner's Instagram, Facebook and Etsy URLs. Reverses the custom embroidery non-goal in `planning-artifacts/prds/prd-weathered-thread-2026-11-20/prd.md`, which needs updating with it.
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-fix-email-signup-500.md`
+  summary: Test `subscribeEmail` itself, and have CI post the signup form to a running production build.
+  evidence: The 500 passed `next build`, tsc and every unit test because nothing ran the action. The new export check covers that one cause only; validation, the honeypot and Resend failures are still untested.

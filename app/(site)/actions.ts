@@ -15,11 +15,8 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export type SubscribeEmailState = {
   status: "idle" | "success" | "error";
   message: string;
-};
-
-export const initialSubscribeEmailState: SubscribeEmailState = {
-  status: "idle",
-  message: "",
+  /** What the visitor typed, returned on an error: React resets the form after every action. */
+  email?: string;
 };
 
 const SUCCESS_STATE: SubscribeEmailState = {
@@ -61,6 +58,7 @@ export async function subscribeEmail(
     return {
       status: "error",
       message: "That email address doesn't look right. Give it another check.",
+      email,
     };
   }
 
@@ -71,6 +69,7 @@ export async function subscribeEmail(
     return {
       status: "error",
       message: "Signup isn't available right now. Please try again later.",
+      email,
     };
   }
 
@@ -86,6 +85,7 @@ export async function subscribeEmail(
       return {
         status: "error",
         message: "Signup isn't available right now. Please try again later.",
+        email,
       };
     }
 
@@ -95,6 +95,7 @@ export async function subscribeEmail(
     return {
       status: "error",
       message: "Signup isn't available right now. Please try again later.",
+      email,
     };
   }
 }
