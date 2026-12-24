@@ -3,7 +3,7 @@ import type { AuthoredContent } from "../types";
 export const authored = {
   motifName: "Seagull with a French Fry",
   story:
-    "A seagull with a French fry in its beak above the words \"Sea Isle City\", a shore-day classic stitched in a small, understated way.",
+    "You bring the fries. The seagulls make their move.",
   collection: "sea-isle",
   photos: [
     {
