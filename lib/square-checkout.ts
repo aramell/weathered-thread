@@ -5,7 +5,7 @@
  */
 import "server-only";
 
-import { MAX_QUANTITY, SHIPPING_CENTS } from "./cart";
+import { MAX_QUANTITY, SHIPPING_CENTS, shippingCents } from "./cart";
 import { SquareApiError, type SquareClient } from "./square-client";
 
 export { SHIPPING_CENTS };
@@ -44,6 +44,7 @@ export function buildPaymentLinkRequest(
       throw new Error(`payment link line has an invalid price: ${line.priceCents}`);
     }
   }
+  const shipping = shippingCents(lines.reduce((total, line) => total + line.priceCents * line.quantity, 0));
   return {
     idempotency_key: options.idempotencyKey,
     order: {
@@ -60,7 +61,8 @@ export function buildPaymentLinkRequest(
       redirect_url: options.redirectUrl,
       ask_for_shipping_address: true,
       allow_tipping: false,
-      shipping_fee: { name: "Shipping", charge: { amount: SHIPPING_CENTS, currency: CURRENCY } },
+      // No shipping fee at all on a free-shipping order, rather than a zero-amount one.
+      ...(shipping > 0 ? { shipping_fee: { name: "Shipping", charge: { amount: shipping, currency: CURRENCY } } } : {}),
     },
   };
 }

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore, useTransition } from "react";
 import { priceBagAction, startCheckout, type StartCheckoutFailure } from "@/app/(site)/bag/actions";
 import { useCart } from "@/components/use-cart";
-import { itemKey, MAX_QUANTITY, SHIPPING_CENTS, serializeCart, type PricedLine } from "@/lib/cart";
+import { itemKey, MAX_QUANTITY, serializeCart, shippingCents, type PricedLine } from "@/lib/cart";
 import { cartStore } from "@/lib/cart-store";
 import { formatPrice } from "@/lib/format-price";
 
@@ -86,6 +86,7 @@ export default function BagView() {
     const line = lineFor(itemKey(item));
     return total + (line?.status === "ok" ? line.pick.priceCents * item.quantity : 0);
   }, 0);
+  const shipping = shippingCents(subtotalCents);
   const canCheckout = allPriced && !hasUnavailable && !pending;
 
   const checkout = () => {
@@ -170,16 +171,25 @@ export default function BagView() {
           <dd className="font-mono text-price-mono">{allPriced ? formatPrice(subtotalCents) : "—"}</dd>
         </div>
         <div className="flex justify-between">
-          <dt>Shipping (flat rate, US)</dt>
-          <dd className="font-mono text-price-mono">{formatPrice(SHIPPING_CENTS)}</dd>
+          <dt>Shipping (US, free over $100)</dt>
+          <dd className="font-mono text-price-mono">
+            {allPriced ? (shipping === 0 ? "Free" : formatPrice(shipping)) : "—"}
+          </dd>
         </div>
         <div className="flex justify-between border-t border-line pt-2">
           <dt>Total</dt>
           <dd className="font-mono text-price-mono">
-            {allPriced && !hasUnavailable ? formatPrice(subtotalCents + SHIPPING_CENTS) : "—"}
+            {allPriced && !hasUnavailable ? formatPrice(subtotalCents + shipping) : "—"}
           </dd>
         </div>
       </dl>
+
+      <p className="mb-6 font-body text-body-sm">
+        Every piece is made to order and ships within 5–7 business days.{" "}
+        <Link href="/shipping-returns" className="underline underline-offset-2">
+          Shipping &amp; returns policy
+        </Link>
+      </p>
 
       {pricingFailed && (
         <p role="alert" className="mb-4 font-body text-body">

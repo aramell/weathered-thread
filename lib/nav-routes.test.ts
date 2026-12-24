@@ -29,6 +29,15 @@ describe("nav routes", () => {
     });
   }
 
+  it("the footer's Shipping · Returns link has a page", () => {
+    const footer = readFileSync(join(root, "components/footer.tsx"), "utf8");
+    const footerHrefs = [...footer.matchAll(/href="(\/[a-z-]+)"/g)].map((match) => match[1]);
+    assert.ok(footerHrefs.includes("/shipping-returns"), "the footer should link to /shipping-returns");
+    for (const href of footerHrefs) {
+      assert.ok(existsSync(join(root, "app/(site)", href.slice(1), "page.tsx")), `no app/(site)${href}/page.tsx`);
+    }
+  });
+
   it("every collection slug has a collection page route", () => {
     assert.ok(existsSync(join(root, "app/(site)/collections/[slug]/page.tsx")));
     assert.ok(collections.length > 0);

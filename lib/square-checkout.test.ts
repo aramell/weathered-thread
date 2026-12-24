@@ -64,12 +64,31 @@ describe("buildPaymentLinkRequest", () => {
 
   it("charges the flat $5.99 shipping once per order, asks for the address and sends the visitor back to the site", () => {
     assert.equal(SHIPPING_CENTS, 599);
-    assert.deepEqual(body.checkout_options, {
+    const small = buildPaymentLinkRequest([wave], options); // $36.00
+    assert.deepEqual(small.checkout_options, {
       redirect_url: REDIRECT,
       ask_for_shipping_address: true,
       allow_tipping: false,
       shipping_fee: { name: "Shipping", charge: { amount: 599, currency: "USD" } },
     });
+  });
+
+  it("sends no shipping fee at all when the subtotal is over $100, but still asks for the address", () => {
+    // wave $36.00 + boat 2 × $52.00 = $140.00
+    assert.deepEqual(body.checkout_options, {
+      redirect_url: REDIRECT,
+      ask_for_shipping_address: true,
+      allow_tipping: false,
+    });
+  });
+
+  it("counts quantity toward the free-shipping threshold, and exactly $100.00 still pays shipping", () => {
+    const priced = (priceCents: number, quantity: number): CheckoutLine => ({ ...wave, priceCents, quantity });
+    const fee = (lines: CheckoutLine[]) => "shipping_fee" in buildPaymentLinkRequest(lines, options).checkout_options;
+    assert.equal(fee([priced(5000, 2)]), true, "$100.00 exactly pays");
+    assert.equal(fee([priced(5000, 2), priced(1, 1)]), false, "$100.01 ships free");
+    assert.equal(fee([priced(3400, 3)]), false, "3 × $34.00 = $102.00 ships free");
+    assert.equal(fee([priced(3400, 2)]), true, "2 × $34.00 = $68.00 pays");
   });
 
   it("applies no tax and carries the idempotency key", () => {

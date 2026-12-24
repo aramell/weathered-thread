@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import ClearBag from "@/components/clear-bag";
 import ButtonSecondary from "@/components/button-secondary";
 
@@ -20,6 +21,23 @@ export default function ThankYouPage() {
         <h1 className="mb-4 font-display text-headline">Thank you.</h1>
         <p className="mb-6 font-body text-body">
           Square will email your receipt. Each piece is made to order, so we&apos;ll begin stitching yours soon.
+        </p>
+        <h2 className="mb-2 font-mono text-label-mono uppercase text-olive">What happens next</h2>
+        <ul className="mb-6 flex flex-col gap-2 text-left font-body text-body-sm">
+          <li>Your piece ships within 5–7 business days, a little longer during busy times and holidays.</li>
+          <li>We&apos;ll send tracking details once it ships. Most packages arrive about 5–7 days later.</li>
+          <li>
+            Need to change something, or have a question? Email{" "}
+            <a className="underline underline-offset-2" href="mailto:hello@weatheredthread.com">
+              hello@weatheredthread.com
+            </a>{" "}
+            right away. We aim to reply within 24 hours.
+          </li>
+        </ul>
+        <p className="mb-6 font-body text-body-sm">
+          <Link href="/shipping-returns" className="underline underline-offset-2">
+            Shipping &amp; returns policy
+          </Link>
         </p>
         <ButtonSecondary href="/shop">Keep browsing</ButtonSecondary>
       </section>

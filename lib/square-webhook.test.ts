@@ -249,6 +249,14 @@ describe("parseCompletedPayment: repeat notifications", () => {
   });
 });
 
+describe("describeOrder: free shipping", () => {
+  it("says shipping was free when Square sent no shipping charge", () => {
+    const { text } = describeOrder({ ...order, service_charges: [] }, payment);
+    assert.match(text, /Shipping: free/);
+    assert.doesNotMatch(text, /Shipping: \$/);
+  });
+});
+
 describe("describeOrder: shipping country", () => {
   it("flags an address outside the US in the subject and body", () => {
     const abroad = { ...payment, shipping_address: { ...payment.shipping_address, country: "CA" } };
