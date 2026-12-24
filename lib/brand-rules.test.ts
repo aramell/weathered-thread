@@ -40,6 +40,19 @@ describe("brand rules", () => {
     assert.match(header, /images\/brand\/WT_Logo_Lockup\.png/);
   });
 
+  it("the site icons are ours, not the create-next-app default (Story 6.4)", () => {
+    const CREATE_NEXT_APP_FAVICON = "2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932";
+    assert.notEqual(sha("app/favicon.ico"), CREATE_NEXT_APP_FAVICON, "app/favicon.ico is the Next.js default again");
+    // favicon.ico must carry the 16 and 32 px images browsers pick for tabs.
+    const ico = readFileSync(join(root, "app/favicon.ico"));
+    assert.equal(ico.readUInt16LE(2), 1, "app/favicon.ico is not an ICO file");
+    const sizes = Array.from({ length: ico.readUInt16LE(4) }, (_, i) => ico[6 + i * 16]);
+    assert.ok(sizes.includes(16) && sizes.includes(32), `app/favicon.ico sizes ${sizes} lack 16 and 32`);
+    for (const file of ["app/icon.png", "app/apple-icon.png"]) {
+      assert.ok(statSync(join(root, file)).size > 0, `${file} is missing`);
+    }
+  });
+
   it("no lighthouse reference anywhere in app, components, lib or content", () => {
     for (const file of ["app", "components", "lib", "content"].flatMap(sourceFiles)) {
       assert.doesNotMatch(readFileSync(join(root, file), "utf8"), /lighthouse/i, `${file} mentions a lighthouse`);

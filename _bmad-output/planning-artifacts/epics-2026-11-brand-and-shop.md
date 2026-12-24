@@ -20,6 +20,7 @@ Before any story: read the relevant guide in `node_modules/next/dist/docs/` (AGE
 | FR26 | 6.1 |
 | FR27, FR28 | 6.2 |
 | FR29, FR30 | 6.3 |
+| FR29 (favicon) | 6.4 |
 | FR31 | 8.1 |
 | FR32 | 8.2 |
 
@@ -81,6 +82,19 @@ Bring the site to the Master Brand Guidelines v1.0. Palette already matches and 
 - **Given** the approved logo files (OQ-4), **when** the logo appears, **then** the exact files are used, unaltered, with clear space.
 - Search confirms no lighthouse reference and no unlocked Weathered Clay.
 - Logo files received (lockup, stacked, WT mark). Header done; the stacked logo is shipped for the About/homepage work in Epic 8.
+
+### Story 6.4: Favicon from the approved WT mark
+Every tab, bookmark and Google result for the site still shows the default Next.js icon: `app/favicon.ico` is the create-next-app original, never replaced since the initial commit. Story 6.3 shipped the approved logo files but left the favicon undone. It is the smallest brand cue the site has and a visitor sees it before anything else.
+
+- **Given** a visitor opens any page, **when** the browser tab or bookmark shows the site icon, **then** it is the Weathered Thread WT mark, not the Next.js default.
+- **Artwork:** the approved `WT_Mark.png`, scaled only. It is never recolored, redrawn or cropped (FR29). It sits centered on a square Warm Parchment (`#F4F0E7`) tile with clear space. The tile is a surface, not a change to the logo, and it keeps the navy mark readable in dark browser themes (the approved logo is navy on transparent, light surfaces only).
+- **Files** use the Next.js app-icon file conventions in `app/` (read `node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/01-metadata/app-icons.md` first, per AGENTS.md): a replacement `favicon.ico` (16, 32, 48 px), an `icon.png`, and an `apple-icon.png` (180 px). No hand-written `<link>` tags in `app/layout.tsx`.
+- **Legibility gate:** checked at 16 px and 32 px in a real browser tab, light and dark browser theme. The mark is a wide 2:1 script, so 16 px is the risk. If it is not legible, stop and ask Andrew for a purpose-made square icon file. Do not crop to the "t" or redraw it to make it fit.
+- **Guardrail:** `lib/brand-rules.test.ts` fails if `app/favicon.ico` is still the create-next-app original (MD5 `c30c7d42707a47a3f4591831641e50dc`), so the default cannot quietly return. The source `WT_Mark.png` hash pin already there stays untouched.
+- **Verified in browser:** `/` and one non-home route show the new icon after a hard reload (browsers cache favicons hard), and `npm run lint`, `npm run build` and `npm run test:catalog` pass.
+- **Out of scope:** web manifest and maskable/PWA icons, the Open Graph share image, a dark-mode icon variant, and any change to the header logo.
+- **Open question for Andrew:** is the full WT mark on a parchment tile the icon you want, or do you have a square icon in mind? The default above ships without waiting on an answer; the legibility gate decides whether we need one.
+- Unblocked now; the approved mark is already in `public/images/brand`.
 
 ---
 
