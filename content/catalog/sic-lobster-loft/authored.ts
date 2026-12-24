@@ -3,7 +3,7 @@ import type { AuthoredContent } from "../types";
 export const authored = {
   motifName: "Lobster Loft",
   story:
-    "A red lobster with \"Lobster Loft\" arched above and \"Sea Isle City\" below, stitched small on the chest.",
+    "A red lobster with \"Lobster Loft\" arched above and \"Sea Isle City\" below.",
   collection: "sea-isle",
   photos: [
     {

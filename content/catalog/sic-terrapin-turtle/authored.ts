@@ -3,7 +3,7 @@ import type { AuthoredContent } from "../types";
 export const authored = {
   motifName: "Terrapin Turtle",
   story:
-    "A little terrapin turtle above the words \"Sea Isle City\", stitched small and understated.",
+    "A little terrapin turtle above the words \"Sea Isle City\".",
   collection: "sea-isle",
   photos: [
     {
