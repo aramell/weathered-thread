@@ -22,7 +22,9 @@ export function sitemapPaths(motifs: readonly Pick<Motif, "collection" | "slug">
     "/collections",
     ...withDesigns.map((collection) => `/collections/${collection.slug}`),
     ...motifs.map(motifPath),
+    "/custom-embroidery",
     "/about",
+    "/contact",
     "/shipping-returns",
   ];
 }

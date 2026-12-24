@@ -99,6 +99,26 @@ describe("brand rules", () => {
     }
   });
 
+  it("the Custom Embroidery page keeps the owner's copy, and no unconfirmed prices or times", () => {
+    const custom = pageText("app/(site)/custom-embroidery/page.tsx");
+    for (const line of [
+      "Make an existing design your own",
+      "Personalize an existing Weathered Thread design with a location, date, name, or other meaningful detail.",
+      "Create something new",
+      "Have an idea inspired by a favorite place, a special memory, or something meaningful to you? We can work together to develop an original embroidery design.",
+    ]) {
+      assert.ok(custom.includes(line), `Custom Embroidery page is missing: ${line}`);
+    }
+    assert.doesNotMatch(custom, /\$\s?\d|\bdollars?\b|\b(day|week|month)s?\b/i, "custom prices and times are not confirmed");
+  });
+
+  it("the footer shows the approved logo on a light band", () => {
+    assert.match(
+      readFileSync(join(root, "components/footer.tsx"), "utf8"),
+      /bg-sailcloth[^]*images\/brand\/WT_Logo_Lockup\.png[^]*bg-deep-harbor/,
+    );
+  });
+
   it("the tagline is only ever written exactly", () => {
     for (const file of ["app", "components", "lib"].flatMap(sourceFiles)) {
       for (const [found] of pageText(file).matchAll(/made to remember.{0,14}/gi)) {
