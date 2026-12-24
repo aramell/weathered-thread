@@ -19,23 +19,23 @@ Each design's display name and one-line story live in `content/catalog/<slug>/au
 - `motifName`: design tiles, the design page heading, Square line items ("Water Tower — Crewneck, Bay, L"), the order email, and the Product markup Google reads.
 - `story`: the first line on a design's page, above the full Etsy description (which is synced from Etsy and already shown in full).
 
-## Current copy (as of 2026-12-23)
+## Current copy (as of 2026-12-23, after PRs #39 and #40)
 
 | Slug | Name | Story | Collection |
 |------|------|-------|------------|
 | `sic-exit-17` | Exit 17 | The familiar Exit 17 sign, stitched in. A reminder of the road that always leads back to Sea Isle City. | sea-isle (hidden) |
-| `sic-iconic-boat` | Iconic Boat | A small embroidered rowboat, the kind of easygoing shore day that brings you back to Sea Isle City. | sea-isle |
-| `sic-lobster-loft` | Lobster Loft | A red lobster with "Lobster Loft" arched above and "Sea Isle City" below, stitched small on the chest. | sea-isle |
+| `sic-iconic-boat` | Iconic Boat | Some things just say Sea Isle. | sea-isle |
+| `sic-lobster-loft` | Lobster Loft | A red lobster with "Lobster Loft" arched above and "Sea Isle City" below. | sea-isle |
 | `sic-nautical-map` | Nautical Map | An embroidered map, sailboat and Sea Isle City lettering, inspired by the shoreline and familiar waters. | sea-isle |
-| `sic-pickleball` | Pickleball | Two pickleball paddles and a ball above the words "Sea Isle City", stitched small and understated. | sea-isle |
-| `sic-seagull-fry` | Seagull with a French Fry | A seagull with a French fry in its beak above the words "Sea Isle City", a shore-day classic stitched in a small, understated way. | sea-isle |
+| `sic-pickleball` | Pickleball | A little something for the people who like their summers with a side of friendly competition. | sea-isle |
+| `sic-seagull-fry` | Seagull with a French Fry | You bring the fries. The seagulls make their move. | sea-isle |
 | `sic-smile` | Smile, You're in Sea Isle | A smiling sun and the words "Smile, You're in Sea Isle": the feeling of arriving at the shore and knowing you're exactly where you want to be. | sea-isle |
-| `sic-terrapin-turtle` | Terrapin Turtle | A little terrapin turtle above the words "Sea Isle City", stitched small and understated. | sea-isle |
-| `sic-water-tower` | Water Tower | A water tower on the skyline means you're close. One of Sea Isle City's most recognizable landmarks, stitched in a simple, understated way. | sea-isle |
+| `sic-terrapin-turtle` | Terrapin Turtle | A little terrapin turtle above the words "Sea Isle City". | sea-isle |
+| `sic-water-tower` | Water Tower | A water tower on the skyline means you're close. One of Sea Isle City's most recognizable landmarks. | sea-isle |
 | `sic-wave` | Sea Isle Wave | A simple wave paired with the words "Sea Isle City", an everyday reminder of a place worth remembering. | sea-isle |
-| `weathered-thread-logo` | Stacked Logo | A simple expression of the Weathered Thread mark, stitched for everyday wear. The WT signature and the Weathered Thread name, embroidered in a clean, understated stack. | brand |
+| `weathered-thread-logo` | Stacked Logo | A simple expression of the Weathered Thread mark, stitched for everyday wear. The WT signature and the Weathered Thread name, embroidered in a stack. | brand |
 | `wt-horizontal-logo` | Horizontal Logo | The signature Weathered Thread logo, stitched simply onto an everyday favorite. | brand |
-| `wt-minimalist-logo` | Minimalist WT Logo | The understated WT mark, stitched small for everyday wear. | brand |
+| `wt-minimalist-logo` | Minimalist WT Logo | The WT mark, for everyday wear. | brand |
 
 ## Worked example: Iconic Boat
 
@@ -47,12 +47,18 @@ The Etsy listing opens with a heading and a one-line tagline, then a longer para
 >
 > Inspired by the iconic boats and easygoing days that are part of life at the shore, this original Weathered Thread design features a small embroidered iconic Sea Isle City rowboat. A simple coastal keepsake for beach days, summer traditions, and the places that feel like home.
 
-|  | Current | Candidate from Etsy |
-|--|---------|---------------------|
-| Name | Iconic Boat | Sea Isle City Iconic Boat (the heading, without the emoji) or keep "Iconic Boat" |
+|  | Before | Now (applied in PR #39) |
+|--|--------|-------------------------|
+| Name | Iconic Boat | Iconic Boat (kept; Etsy's heading is "Sea Isle City Iconic Boat") |
 | Story | A small embroidered rowboat, the kind of easygoing shore day that brings you back to Sea Isle City. | Some things just say Sea Isle. |
 
 The Etsy tagline is the best fit for the one-line story slot. The full description (including the longer paragraph) is already shown on the design page, so using the tagline avoids saying the same thing twice. Other listings follow a similar shape (heading, tagline, longer paragraph), but not all: the Minimalist WT Logo listing has no intro at all.
+
+## Progress
+
+- Done: Iconic Boat and Seagull with a French Fry (Etsy taglines, #39); Pickleball (Etsy line, #40).
+- Done: "stitched small and understated" wording removed from Terrapin Turtle, Lobster Loft, Water Tower, Minimalist WT Logo and Stacked Logo (#40).
+- Still to review: Sea Isle Wave, Smile, Nautical Map, Exit 17, Horizontal Logo (its "stitched simply" wording was left alone), and the two logo lines that now read thin (Minimalist WT Logo, Stacked Logo).
 
 ## Steps
 
