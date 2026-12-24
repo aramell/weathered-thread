@@ -3,7 +3,7 @@ import type { AuthoredContent } from "../types";
 export const authored = {
   motifName: "Pickleball",
   story:
-    "Two pickleball paddles and a ball above the words \"Sea Isle City\".",
+    "A little something for the people who like their summers with a side of friendly competition.",
   collection: "sea-isle",
   photos: [
     {
