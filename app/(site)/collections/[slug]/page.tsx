@@ -20,7 +20,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${collection.heading} — Weathered Thread`,
+    title: `${collection.heading} Collection — Weathered Thread`,
     description: collection.story[0],
   };
 }
@@ -40,7 +40,7 @@ export default async function CollectionPage({
 
   return (
     <main className="flex flex-col gap-story-gap">
-      <h1 className="sr-only">{collection.heading} Collection Story</h1>
+      <h1 className="sr-only">{collection.heading} Collection</h1>
 
       <CollectionStoryBlock
         eyebrow={collection.eyebrow}
@@ -57,7 +57,7 @@ export default async function CollectionPage({
           id={motifsHeadingId}
           className="mb-4 font-mono text-eyebrow-mono uppercase text-deep-harbor"
         >
-          Motifs
+          Designs
         </p>
         <div
           role="list"

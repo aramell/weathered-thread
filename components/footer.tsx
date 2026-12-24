@@ -15,7 +15,7 @@ export default function Footer() {
             Shipping · Returns
           </Link>
         </p>
-        <p className="font-mono text-eyebrow-mono uppercase">Made to Remember · Stitched in</p>
+        <p className="font-mono text-eyebrow-mono uppercase">Made to Remember. Stitched in.</p>
       </div>
     </footer>
   );

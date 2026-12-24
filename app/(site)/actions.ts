@@ -24,7 +24,7 @@ export const initialSubscribeEmailState: SubscribeEmailState = {
 
 const SUCCESS_STATE: SubscribeEmailState = {
   status: "success",
-  message: "You're on the list. New towns and motifs land in your inbox.",
+  message: "You're on the list. New designs and stories land in your inbox.",
 };
 
 /**

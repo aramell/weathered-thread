@@ -4,7 +4,7 @@ import ButtonPrimary from "@/components/button-primary";
 
 /**
  * app/(site)/about/page.tsx — static About route. The copy is the owner's, word for word
- * (Nov 2026); do not reword it. Each section has a photo slot in `ABOUT_PHOTOS`: leave a slot
+ * (Dec 2026, matching the Etsy shop); do not reword it. Each section has a photo slot in `ABOUT_PHOTOS`: leave a slot
  * `null` and nothing shows; fill it in with a real photo (file in `public/images/about/`, real
  * alt text) when the owner sends them. Photos are never generated.
  */
@@ -19,7 +19,6 @@ const ABOUT_PHOTOS: Record<"intro" | "place" | "details" | "lived", AboutPhoto |
     height: 2000,
     alt: "Woman in sunglasses and a grey Weathered Thread tee standing under an olive tree, looking out toward the hills.",
   },
-  // Stand-in: swap for a Sea Isle City photo when there is one.
   place: {
     src: "/images/about/place-autumn-label.jpg",
     width: 1600,
@@ -58,112 +57,58 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "About — Weathered Thread",
     description:
-      "Some places just stay with us. Weathered Thread turns the places and moments worth remembering into things you can wear and keep, starting in Sea Isle City, New Jersey.",
+      "Weathered Thread is about the places, people, and moments worth remembering, embroidered on quality garments made to be lived in.",
   };
 }
 
 const sectionClass = "mx-auto w-full max-w-xl px-gutter-mobile md:px-gutter-desktop";
-const bodyClass = "flex flex-col gap-4 font-body text-body";
+const bodyClass = "font-body text-body";
 
 export default function AboutPage() {
   return (
     <main className="flex flex-col gap-story-gap">
-      {/* Intro */}
       <section className={`${sectionClass} pt-8 text-center`}>
         <SectionPhoto photo={ABOUT_PHOTOS.intro} />
-        <p className="mb-4 font-mono text-eyebrow-mono uppercase text-deep-harbor">
-          Made to Remember. Stitched in.
-        </p>
         <h1 className="mb-6 font-display text-display-lg-mobile md:text-display-lg">
           About Weathered Thread
         </h1>
         <p className="mb-6 font-display text-headline italic">
-          Some places just stay with us.
+          Weathered Thread is about the places, people, and moments worth remembering.
         </p>
-        <div className={`${bodyClass} text-left`}>
-          <p>
-            The beach we return to every summer. The town that feels like home.
-            The people, traditions, and moments that become part of our story.
-          </p>
-          <p>
-            Weathered Thread was created to celebrate those connections through
-            thoughtfully designed apparel and everyday pieces inspired by the
-            places and moments worth remembering.
-          </p>
-        </div>
+        <p className={`${bodyClass} text-left`}>
+          We create embroidered pieces inspired by the things that stay with us — a favorite
+          place, a familiar view, a tradition, a season of life, or a memory you never quite leave
+          behind.
+        </p>
       </section>
 
-      {/* A sense of place */}
-      <section className={sectionClass}>
-        <SectionPhoto photo={ABOUT_PHOTOS.place} />
-        <h2 className="mb-4 font-display text-headline">
-          A sense of place, stitched in.
-        </h2>
-        <div className={bodyClass}>
-          <p>
-            Every place has its own story. Sometimes it&apos;s a familiar
-            landmark, a favorite spot, or a little detail that brings it all
-            back.
-          </p>
-          <p>
-            We take inspiration from those details and turn them into designs
-            that capture what makes a place special.
-          </p>
-          <p>
-            Our first collection begins in Sea Isle City, New Jersey—a place
-            filled with familiar sights, summer traditions, and memories that
-            last long after the season ends.
-          </p>
-          <p>
-            It&apos;s just the beginning. There are plenty more stories worth
-            stitching in.
-          </p>
-        </div>
-      </section>
-
-      {/* Details */}
       <section className={sectionClass}>
         <SectionPhoto photo={ABOUT_PHOTOS.details} />
-        <h2 className="mb-4 font-display text-headline">
-          The beauty is in the details.
-        </h2>
-        <div className={bodyClass}>
-          <p>
-            We believe the details matter. From the feel of the garment to the
-            placement and quality of the embroidery, each piece is thoughtfully
-            made.
-          </p>
-          <p>
-            Every item is embroidered individually, so slight variations in
-            stitching and finish are natural. They&apos;re part of the
-            character of a handmade piece.
-          </p>
-        </div>
+        <p className={bodyClass}>
+          We&apos;re intentional about what we stitch on, too. We choose soft, substantial, quality
+          garments designed to be lived in — comfortable pieces that feel good from the first wear
+          and only get better with time.
+        </p>
       </section>
 
-      {/* Lived in */}
       <section className={sectionClass}>
-        <SectionPhoto photo={ABOUT_PHOTOS.lived} />
-        <h2 className="mb-4 font-display text-headline">
-          Made to look better lived in.
-        </h2>
-        <div className={bodyClass}>
-          <p>
-            We make pieces you&apos;ll reach for again and again. The favorite
-            sweatshirt, the everyday tee, the little reminder of a place or
-            moment that means something to you.
-          </p>
-          <p>Not just something to wear, but something to remember.</p>
-        </div>
+        <SectionPhoto photo={ABOUT_PHOTOS.place} />
+        <p className={bodyClass}>
+          Each design starts with a story. Some are inspired by familiar places and the traditions
+          that come with them. Others celebrate the little details, shared memories, and moments
+          that make life meaningful.
+        </p>
       </section>
 
-      {/* Close */}
       <section className={`${sectionClass} pb-story-gap text-center`}>
-        <p className="mb-1 font-display text-headline">Weathered Thread</p>
+        <SectionPhoto photo={ABOUT_PHOTOS.lived} />
+        <p className="mb-6 font-display text-headline">
+          Our goal is simple: to create something you can wear, use, and keep.
+        </p>
         <p className="mb-6 font-mono text-eyebrow-mono uppercase text-deep-harbor">
           Made to Remember. Stitched in.
         </p>
-        <ButtonPrimary href="/collections/sea-isle">Shop the Collection</ButtonPrimary>
+        <ButtonPrimary href="/shop">Shop All Designs</ButtonPrimary>
       </section>
     </main>
   );

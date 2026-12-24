@@ -12,6 +12,8 @@ export type Collection = {
   eyebrow: string;
   heading: string;
   story: string[];
+  /** Slug of the design whose first photo stands for the collection. Without one, the newest design does. */
+  coverDesign?: string;
 };
 
 export const collections: Collection[] = [
@@ -23,8 +25,9 @@ export const collections: Collection[] = [
     eyebrow: "For places worth remembering",
     heading: "Sea Isle City",
     story: [
-      "A water tower on the skyline, a boat on the water, the exit you take when you're almost there — small landmarks of Sea Isle City, stitched onto soft, ring-spun, garment-dyed cotton with a lived-in feel.",
+      "Inspired by the familiar places, traditions, and little details that make Sea Isle City feel like home. This collection brings local icons and memories to life through original embroidery on comfortable, everyday garments.",
     ],
+    coverDesign: "sic-nautical-map",
   },
   {
     slug: "brand",

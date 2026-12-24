@@ -28,12 +28,12 @@ export async function generateMetadata({
 
   return {
     title: `${motif.name} — Weathered Thread`,
-    description: `Choose a garment for the ${motif.name} motif.`,
+    description: `Choose a garment for the ${motif.name} design.`,
     alternates: { canonical: motifPath(motif) },
     // The first photo is what a shared link or a Pinterest pin shows.
     openGraph: {
       title: `${motif.name} — Weathered Thread`,
-      description: motif.story || `Choose a garment for the ${motif.name} motif.`,
+      description: motif.story || `Choose a garment for the ${motif.name} design.`,
       url: motifPath(motif),
       images: motif.images.slice(0, 1).map(({ url, width, height, alt }) => ({ url, width, height, alt })),
     },
