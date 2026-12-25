@@ -2,10 +2,10 @@
 
 import { useActionState, useEffect, useRef } from "react";
 
-import {
-  initialSubscribeEmailState,
-  subscribeEmail,
-} from "@/app/(site)/actions";
+import { subscribeEmail, type SubscribeEmailState } from "@/app/(site)/actions";
+
+// Lives here because a "use server" file may only export async functions.
+const initialState: SubscribeEmailState = { status: "idle", message: "" };
 
 /**
  * email-signup-form — the site's second client boundary (after
@@ -18,7 +18,7 @@ import {
 export default function EmailSignupForm() {
   const [state, formAction, pending] = useActionState(
     subscribeEmail,
-    initialSubscribeEmailState,
+    initialState,
   );
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -39,6 +39,7 @@ export default function EmailSignupForm() {
           name="email"
           type="email"
           placeholder="you@email.com"
+          defaultValue={state.email}
           disabled={pending}
           className="min-h-11 flex-1 rounded-sm border border-line bg-paper-raised px-3 font-body text-body-sm text-weathered-ink disabled:opacity-60"
         />
