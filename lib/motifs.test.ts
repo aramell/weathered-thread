@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import type { CatalogEntry } from "@/content/catalog/types";
+import type { AuthoredContent, CatalogEntry } from "@/content/catalog/types";
+import { collections } from "./collections";
 import { buildMotifs, withoutEtsyWording } from "./motifs";
 
 const entry = (overrides: Partial<CatalogEntry> = {}): CatalogEntry =>
@@ -90,4 +91,15 @@ describe("withoutEtsyWording", () => {
     assert.equal(withoutEtsyWording("A\n\u2022 Don\u2019t see what you want? Send a message!\nB"), "A\nB");
     assert.equal(withoutEtsyWording("Choose your color."), "Choose your color.");
   });
+});
+
+describe("collection covers", () => {
+  // Etsy state is ignored: the page falls back to the newest design when the cover is delisted.
+  for (const { slug, coverDesign } of collections.filter((collection) => collection.coverDesign)) {
+    it(`${slug} names a design in the collection as its cover`, async () => {
+      const { authored } = (await import(`../content/catalog/${coverDesign}/authored`)) as { authored: AuthoredContent };
+      assert.equal(authored.collection, slug);
+      assert.ok(authored.photos.length > 0);
+    });
+  }
 });

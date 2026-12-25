@@ -23,12 +23,14 @@ export default function CollectionsPage() {
       >
         {collections.map((collection) => {
           const motifs = getMotifsByCollection(collection.slug);
+          // A hidden or delisted cover falls back to the newest design.
+          const cover = motifs.find((motif) => motif.slug === collection.coverDesign) ?? motifs[0];
           return (
             <div key={collection.slug} role="listitem">
               <MotifTileLink
                 name={collection.name}
                 nameIsLocation={collection.kind === "place"}
-                image={motifs[0]?.images[0]?.url}
+                image={cover?.images[0]?.url}
                 href={`/collections/${collection.slug}`}
               />
               <p className="mt-3 text-body">{collection.story[0]}</p>

@@ -38,7 +38,8 @@ export const metadata: Metadata = {
   // Makes every relative url in page metadata (canonical links, share images) a full www url.
   metadataBase: new URL(SITE_ORIGIN),
   title: "Weathered Thread — Made to Remember. Stitched in.",
-  description: "Embroidered apparel for the towns worth remembering.",
+  description:
+    "Embroidered pieces inspired by the places, people, and moments worth remembering.",
   // Proves to Google Search Console that this site is ours. Leave it in place: Google re-checks it.
   verification: { google: "_THCg5rKS1YKCRCm10hHPAiNk_tnNonoQJozgQLDNx8" },
 };

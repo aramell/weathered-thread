@@ -52,11 +52,10 @@ export default async function Home() {
           className="mx-auto mb-6 h-auto w-52 md:w-60"
         />
         <h1 className="mb-4 font-display text-display-lg-mobile md:text-display-lg">
-          Made to Remember.{" "}
-          <em className="text-deep-harbor">Stitched in.</em>
+          Embroidered pieces inspired by the places, people, and moments worth remembering.
         </h1>
-        <p className="font-body text-body text-muted">
-          Embroidered apparel for the towns worth remembering.
+        <p className="font-mono text-eyebrow-mono uppercase text-deep-harbor">
+          Made to Remember. Stitched in.
         </p>
       </section>
 
@@ -81,6 +80,26 @@ export default async function Home() {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* Introduction: the owner's copy, shared with the Etsy shop. Do not reword it. */}
+      <section
+        aria-label="About our pieces"
+        className="mx-auto flex w-full max-w-xl flex-col gap-4 px-gutter-mobile font-body text-body md:px-gutter-desktop"
+      >
+        <p>
+          Weathered Thread creates embroidered pieces inspired by the things that stay with us — a
+          favorite place, a familiar view, a tradition, a season of life, or a memory you never
+          quite leave behind.
+        </p>
+        <p>
+          We&apos;re intentional about what we stitch on, too. We choose soft, quality garments
+          designed to be lived in — comfortable pieces that feel good from the first wear and only
+          get better with time.
+        </p>
+        <p>
+          Each design starts with a story and becomes something you can wear, use, and keep.
+        </p>
       </section>
 
       {/* Sea Isle City feature */}
@@ -154,7 +173,7 @@ export default async function Home() {
         />
         <h2 className="mb-3 font-display text-headline">The Embroidery</h2>
         <p className="font-body text-body">
-          Every motif is stitched, not printed — close-up detail on stitch
+          Every design is stitched, not printed — close-up detail on stitch
           quality and garment texture on every product page.
         </p>
       </section>
@@ -163,7 +182,7 @@ export default async function Home() {
       <section className="mx-auto w-full max-w-md px-gutter-mobile text-center md:px-gutter-desktop">
         <h2 className="mb-2 font-display text-headline">Stay Stitched In</h2>
         <p className="mb-5 font-body text-body-sm">
-          New towns, new motifs, no noise.
+          New designs, new stories, no noise.
         </p>
         <EmailSignupForm />
       </section>

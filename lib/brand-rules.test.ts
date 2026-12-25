@@ -27,6 +27,14 @@ function sourceFiles(dir: string): string[] {
   });
 }
 
+/** A source file as a reader sees it: tags and `{" "}` dropped, entities decoded, whitespace collapsed. */
+const pageText = (file: string): string =>
+  readFileSync(join(root, file), "utf8")
+    .replace(/\{" "\}/g, " ")
+    .replace(/<\/?[a-z][^<>]*>/gi, " ")
+    .replace(/&apos;/g, "'")
+    .replace(/\s+/g, " ");
+
 describe("brand rules", () => {
   for (const [file, prefix] of Object.entries(APPROVED_LOGOS)) {
     it(`${file} is the approved artwork`, () => {
@@ -66,18 +74,44 @@ describe("brand rules", () => {
   });
 
   it("the About page keeps the owner's copy, and no unconfirmed claims", () => {
-    const about = readFileSync(join(root, "app/(site)/about/page.tsx"), "utf8").replace(/\s+/g, " ");
+    const about = pageText("app/(site)/about/page.tsx");
     for (const line of [
-      "Some places just stay with us.",
-      "A sense of place, stitched in.",
-      "The beauty is in the details.",
-      "Made to look better lived in.",
-      "Not just something to wear, but something to remember.",
-      "Shop the Collection",
+      "Weathered Thread is about the places, people, and moments worth remembering.",
+      "We create embroidered pieces inspired by the things that stay with us — a favorite place, a familiar view, a tradition, a season of life, or a memory you never quite leave behind.",
+      "We're intentional about what we stitch on, too. We choose soft, substantial, quality garments designed to be lived in — comfortable pieces that feel good from the first wear and only get better with time.",
+      "Each design starts with a story. Some are inspired by familiar places and the traditions that come with them. Others celebrate the little details, shared memories, and moments that make life meaningful.",
+      "Our goal is simple: to create something you can wear, use, and keep.",
     ]) {
       assert.ok(about.includes(line), `About page is missing: ${line}`);
     }
-    assert.doesNotMatch(about, /business days/i, "no processing-time claim until the owner confirms one");
+    assert.doesNotMatch(about, /business days/i, "processing times belong on the shipping page");
+  });
+
+  it("the homepage keeps the owner's headline and introduction", () => {
+    const home = pageText("app/(site)/page.tsx");
+    for (const line of [
+      "Embroidered pieces inspired by the places, people, and moments worth remembering.",
+      "Weathered Thread creates embroidered pieces inspired by the things that stay with us — a favorite place, a familiar view, a tradition, a season of life, or a memory you never quite leave behind.",
+      "We're intentional about what we stitch on, too. We choose soft, quality garments designed to be lived in — comfortable pieces that feel good from the first wear and only get better with time.",
+      "Each design starts with a story and becomes something you can wear, use, and keep.",
+    ]) {
+      assert.ok(home.includes(line), `Homepage is missing: ${line}`);
+    }
+  });
+
+  it("the tagline is only ever written exactly", () => {
+    for (const file of ["app", "components", "lib"].flatMap(sourceFiles)) {
+      for (const [found] of pageText(file).matchAll(/made to remember.{0,14}/gi)) {
+        assert.equal(found, "Made to Remember. Stitched in.", `${file} changes the tagline`);
+      }
+    }
+  });
+
+  it("our own copy avoids the wording the owner ruled out", () => {
+    // `synced.ts` is Etsy's text, so it is fixed on Etsy, not here.
+    for (const file of ["app", "components", "lib", "content"].flatMap(sourceFiles).filter((name) => !name.endsWith("synced.ts"))) {
+      assert.doesNotMatch(readFileSync(join(root, file), "utf8"), /hand[- ]embroider|beachwear|coastal apparel|souvenir|\bmerch\b|personalized gift/i, file);
+    }
   });
 
   it("the homepage shows the approved stacked logo, not a typed name", () => {
