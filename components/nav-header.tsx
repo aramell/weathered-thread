@@ -1,23 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
 import BagLink from "@/components/bag-link";
+import MobileMenu from "@/components/mobile-menu";
 
 const navLinks = [
   { href: "/shop", label: "Shop" },
   { href: "/collections", label: "Collections" },
+  { href: "/custom-embroidery", label: "Custom Embroidery" },
   { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 /**
- * nav-header — Server Component: approved logo, SHOP/COLLECTIONS/ABOUT
- * label-mono text links (Wet Ink), a search icon (aria-label only, no href
- * yet — Story 3.5 wires it up) and the bag link with its item count
- * (`BagLink`, the one client island here). No 'use client' on this file;
+ * nav-header — Server Component: approved logo, the primary label-mono text
+ * links (Wet Ink; inside `MobileMenu` below `lg`), a search icon (aria-label
+ * only, no href yet — Story 3.5 wires it up) and the bag link with its item
+ * count. `BagLink` and `MobileMenu` are the client islands here. No 'use client' on this file;
  * rendered as children of <NavScrollShell>, which owns all scroll-tracking state.
  */
 export default function NavHeader() {
   return (
-    <div className="flex items-center justify-between gap-4 px-gutter-mobile py-3 md:px-gutter-desktop">
+    <div className="relative flex items-center justify-between gap-4 px-gutter-mobile py-3 md:px-gutter-desktop">
       {/* Approved artwork, used unaltered: the full lockup where there is room, the WT mark on
           phones (the lockup's name would be too small to read). Both are navy on transparent,
           so they only ever sit on the light header. */}
@@ -40,7 +43,7 @@ export default function NavHeader() {
         />
       </Link>
 
-      <nav aria-label="Primary" className="flex items-center gap-5">
+      <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex">
         {navLinks.map((link) => (
           <Link
             key={link.href}
@@ -75,6 +78,7 @@ export default function NavHeader() {
         </span>
 
         <BagLink />
+        <MobileMenu links={navLinks} />
       </div>
     </div>
   );

@@ -11,7 +11,7 @@ type NavScrollShellProps = {
  * nav-scroll-shell — the only client boundary in Story 1.2. Owns the header
  * element and tracks scroll position, toggling `position: sticky` plus a
  * Line hairline once the visitor scrolls past the nav's own height. Desktop
- * (md+) always overrides back to static with no hairline via CSS, so it
+ * (lg+, where the links are inline) always overrides back to static with no hairline via CSS, so it
  * never goes sticky regardless of scroll state. Renders `children` (the
  * server-rendered nav-header content) unchanged.
  */
@@ -44,8 +44,8 @@ export default function NavScrollShell({ children }: NavScrollShellProps) {
       ref={headerRef}
       className={`top-0 z-10 w-full bg-sailcloth ${
         scrolledPast
-          ? "sticky border-b border-line md:static md:border-b-0"
-          : "md:static"
+          ? "sticky border-b border-line lg:static lg:border-b-0"
+          : "lg:static"
       }`}
     >
       {children}

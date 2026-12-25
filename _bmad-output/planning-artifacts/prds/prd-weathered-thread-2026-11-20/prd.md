@@ -2,7 +2,7 @@
 title: "PRD Update: Weathered Thread brand and shop revision (Nov 2026)"
 status: draft
 created: 2026-11-20
-updated: 2026-11-20
+updated: 2026-12-24
 baseline: _bmad-output/planning-artifacts/ux-designs/ux-weathered-thread-2026-09-14/imports/website-build-handoff-prd.md
 ---
 
@@ -74,12 +74,17 @@ Why: the guidelines say never imply an unoffered size or color, and the live sho
 - **FR31.** The homepage shows the approved logo and a few real product photos that make clear what is sold. The section order in baseline FR15 is kept unless the owner says otherwise. Photos come from the owner; none are generated.
 - **FR32.** The About page uses the owner's supplied copy as written, ends with a "Shop the Collection" call to action, and holds placeholders for photos until they arrive.
 
+### 4.6 Custom embroidery and contact (added 2026-12-24)
+
+- **FR33.** `/custom-embroidery` explains the owner's two kinds of custom work and asks people to write before ordering. It takes no orders and states no prices or turnaround.
+- **FR34.** `/contact` gives the contact address, with no form. The nav is Shop, Collections, Custom Embroidery, About, Contact. The footer carries the logo, tagline, contact address, policies and only social accounts the owner confirmed.
+
 ## 5. Non-Goals
 - Redesigning or recreating the logo.
 - Inventing a Weathered Clay color value.
 - Site-wide headline typography change to Anton.
 - Restoring the stashed Square checkout WIP (`stash@{0}`); tracked separately.
-- Custom embroidery, kids, accessories, accounts, carousels and popups (baseline exclusions stand).
+- Kids, accessories, accounts, carousels and popups (baseline exclusions stand). Custom embroidery left this list on 2026-12-24, see FR33.
 
 ## 6. MVP Scope
 ### 6.1 In Scope

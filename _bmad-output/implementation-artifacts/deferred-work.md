@@ -209,6 +209,12 @@ Code chunk only (app, components, lib, scripts, config). `content/`, `_bmad-outp
 - Square webhook route glue is untested: `fetchOrder` (GET `/v2/orders/{id}`, unwrapping `.order`) and `send` (Resend with `{ idempotencyKey }`, throwing on `error`) have no test, because `lib/square-webhook.test.ts` stubs both. Fix before enabling the webhook: move the two closures into `lib/` factories that take `fetch` and a Resend client, then test them. [app/api/square/webhook/route.ts]
 - Shipping is a flat US rate but Square's `ask_for_shipping_address` is not restricted to the US, so a non-US address is accepted at the US rate. Unverified severity: medium. Settle at the test purchase by checking the address on the order, or reword the bag copy. [lib/cart.ts, components/bag-view.tsx]
 
+## Deferred from: spec-custom-embroidery-contact-nav-footer (2026-12-24)
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-custom-embroidery-contact-nav-footer.md`
+  summary: Say how exchanges and processing time apply to custom pieces.
+  evidence: `/shipping-returns` offers a size exchange on any unworn piece and 5–7 business day processing, which today also covers a personalized or one-off piece. Needs the owner's decision.
+
 ## Deferred from: code review of PR #13, Etsy listing description (2026-11-25)
 
 - Etsy-specific copy now shows on the Square-checkout product page. Synced descriptions say "Choose from the listing options" and "Don't see what you want? Send a message!", which point at Etsy's variation dropdown and messaging. [lib/motifs.ts, components/product-picker-shell.tsx] Needs an owner decision: strip at sync time, rewrite the Etsy listings, or author overrides. Severity medium.

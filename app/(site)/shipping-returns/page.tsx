@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import ButtonSecondary from "@/components/button-secondary";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 /**
  * app/(site)/shipping-returns/page.tsx — static policy page, linked from the footer, the product
@@ -18,8 +20,6 @@ export const metadata: Metadata = {
 const sectionClass = "mx-auto w-full max-w-xl px-gutter-mobile md:px-gutter-desktop";
 const bodyClass = "flex flex-col gap-4 font-body text-body";
 const headingClass = "mb-4 font-display text-headline";
-
-const EMAIL = "hello@weatheredthread.com";
 
 export default function ShippingReturnsPage() {
   return (
@@ -66,8 +66,8 @@ export default function ShippingReturnsPage() {
           </p>
           <p>
             Please email us at{" "}
-            <a className="underline underline-offset-2" href={`mailto:${EMAIL}`}>
-              {EMAIL}
+            <a className="underline underline-offset-2" href={`mailto:${CONTACT_EMAIL}`}>
+              {CONTACT_EMAIL}
             </a>{" "}
             before sending anything back. Return shipping for a size exchange is on you.
           </p>
@@ -99,10 +99,13 @@ export default function ShippingReturnsPage() {
         <h2 className={headingClass}>Custom requests, gifts and wholesale</h2>
         <div className={bodyClass}>
           <p>
-            Don&apos;t see what you want? Send a message. Custom requests, gift orders and
-            wholesale inquiries all start with an email to{" "}
-            <a className="underline underline-offset-2" href={`mailto:${EMAIL}`}>
-              {EMAIL}
+            Don&apos;t see what you want? Send a message.{" "}
+            <Link href="/custom-embroidery" className="underline underline-offset-2">
+              Custom embroidery
+            </Link>
+            , gift orders and wholesale inquiries all start with an email to{" "}
+            <a className="underline underline-offset-2" href={`mailto:${CONTACT_EMAIL}`}>
+              {CONTACT_EMAIL}
             </a>
             . We aim to reply within 24 hours.
           </p>

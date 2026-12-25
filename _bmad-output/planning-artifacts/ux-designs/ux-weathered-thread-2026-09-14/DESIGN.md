@@ -171,7 +171,7 @@ Four typefaces, each with one job. **Fraunces** (serif, with italic for the "Sti
 - `{typography.body}` / `{typography.body-sm}` — the emotional description copy, story paragraphs, product narrative.
 - `{typography.label-mono}` — nav items, button labels, form labels, tags. Letter-spaced, small, uppercase in use even though the token itself doesn't force case.
 - `{typography.price-mono}` — price display specifically, everywhere it appears.
-- `{typography.eyebrow-mono}` — section eyebrows and sign-offs ("Shop", "Motifs", "Made to Remember · Stitched in"): wide-tracked (0.2em), uppercase, Deep Harbor on light surfaces and Sailcloth on Deep Harbor. Form labels in the product picker stay on `{typography.label-mono}`.
+- `{typography.eyebrow-mono}` — section eyebrows and sign-offs ("Shop", "Motifs", "Made to Remember. Stitched in."): wide-tracked (0.2em), uppercase, Deep Harbor on light surfaces and Sailcloth on Deep Harbor. Form labels in the product picker stay on `{typography.label-mono}`.
 - `{typography.caption-mono}` — motif tile captions, meta text, size/fit fine print.
 
 ## Layout & Spacing
@@ -200,8 +200,8 @@ Visual reference: [`mockups/key-product.html`](mockups/key-product.html) (button
 - **`garment-swatch`** — small circular color swatch (`{rounded.full}`) for garment color selection (Pepper / Blue Jean / Ivory / Bay). Line-colored border at rest, Weathered Ink border when selected.
 - **`product-card`** — used in grid contexts (Home and Shop design tiles, search results). Paper Raised surface, the design's photo, a `{typography.caption-mono}` collection label, `{typography.body}` title, `{typography.price-mono}` price, `{rounded.DEFAULT}` corners.
 - **`collection-story-block`** — the PLACE → STORY moment (Sea Isle feature). Deep Harbor surface, Sailcloth text, `{typography.display-lg}` heading. This is the one place Deep Harbor covers a large area by design.
-- **`footer`** — Deep Harbor band, Sailcloth text: copyright and "Shipping · Returns" in `{typography.caption-mono}`, and the "Made to Remember · Stitched in" sign-off in `{typography.eyebrow-mono}`. Stacks on mobile, one row on desktop. Mirrors the Brand Identity Board's closing band.
-- **`nav-header`** — Sailcloth surface, Weathered Ink text, `{typography.label-mono}` for SHOP / COLLECTIONS / ABOUT plus search and bag icons. Stays quiet — no color fill, no shadow, a `{colors.line}` hairline at most on scroll.
+- **`footer`** — A Sailcloth band with the approved logo, contact address, Shipping & Returns and social links, above a Deep Harbor band, Sailcloth text: copyright in `{typography.caption-mono}`, and the "Made to Remember. Stitched in." sign-off in `{typography.eyebrow-mono}`. Stacks on mobile, one row on desktop. Mirrors the Brand Identity Board's closing band.
+- **`nav-header`** — Sailcloth surface, Weathered Ink text, `{typography.label-mono}` for SHOP / COLLECTIONS / CUSTOM EMBROIDERY / ABOUT / CONTACT plus search and bag icons. Below 1024px the links sit in a MENU drop-down. Stays quiet — no color fill, no shadow, a `{colors.line}` hairline at most on scroll.
 
 ## Do's and Don'ts
 

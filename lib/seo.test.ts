@@ -52,7 +52,7 @@ describe("absoluteUrl", () => {
 describe("sitemapPaths", () => {
   it("lists pages and designs, and leaves out the bag, checkout and redirecting pages", () => {
     const paths = sitemapPaths([motif()]);
-    assert.deepEqual(paths, ["/", "/shop", "/collections", "/collections/sea-isle", "/collections/sea-isle/sic-wave", "/about", "/shipping-returns"]);
+    assert.deepEqual(paths, ["/", "/shop", "/collections", "/collections/sea-isle", "/collections/sea-isle/sic-wave", "/custom-embroidery", "/about", "/contact", "/shipping-returns"]);
     assert.ok(!paths.some((path) => /bag|checkout|^\/shop\/./.test(path)));
   });
 

@@ -12,7 +12,7 @@ Written 23 Dec 2026. Grounded in the code and planning docs at that date: Etsy c
 
 ## Guardrails (from the PRD and brand guidelines)
 
-- PRD non-goals stand: no custom embroidery, kids, accessories, accounts, carousels or popups.
+- PRD non-goals stand: no kids, accessories, accounts, carousels or popups.
 - No new fonts, colors or visual effects beyond the guidelines. Anton is for place names only.
 - Tagline appears only as exactly "Made to Remember. Stitched in."
 - No lighthouse imagery. Weathered Clay stays unused until its hex is confirmed.
@@ -51,6 +51,7 @@ Effort: S is under a day, M is one to three days, L is a content project.
 ## A. Quick wins
 
 ### A1. FAQ and contact page
+- **Update 2026-12-24:** the contact half is built (`/contact`). Only the FAQ is left.
 - **Why:** `/shipping-returns` exists but there is nowhere to ask about sizing, care or processing time. Fewer support emails, more confidence at the buy button.
 - **Scope:** new `app/(site)/faq/page.tsx`; link from `components/footer.tsx` and the nav test in `lib/nav-routes.test.ts`; add to `sitemapPaths` in `lib/seo.ts`. Reuse the handmade-variation and processing-time copy already on the About page. Contact is `hello@weatheredthread.com`.
 - **Acceptance:** page resolves, no dead nav links (existing test), appears in the sitemap, reads in brand voice.

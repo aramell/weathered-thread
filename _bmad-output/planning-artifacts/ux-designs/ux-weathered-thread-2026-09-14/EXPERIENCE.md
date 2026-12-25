@@ -60,7 +60,7 @@ Behavioral only; visual specs live in `DESIGN.md.Components`. "Design" is the sh
 | `garment-swatch` | Product page | Tap selects a color; tints the `garment-option` caricatures and refreshes the garment preview slide. Disabled (not hidden) swatches for colors with no confirmed inventory, per the PRD's inventory table. |
 | `product-card` | Home and Shop design tiles, search results | Shows the design's Etsy photo, collection label, name, and price. Tap → Product surface for that design (garment next). |
 | `collection-story-block` | Home, Collection Story | Scroll-triggered reveal only (no autoplay, no carousel) — static narrative block, motif gallery below it. |
-| `nav-header` | All surfaces | Sticky on scroll on mobile; SHOP / COLLECTIONS / ABOUT plus search and bag icon always reachable. Bag icon shows no count badge pre-launch (single-item "bag" is really just "proceed to this design's Etsy listing" — see `checkout-handoff`). |
+| `nav-header` | All surfaces | Sticky on scroll on mobile; SHOP / COLLECTIONS / CUSTOM EMBROIDERY / ABOUT / CONTACT (in a MENU drop-down below 1024px) plus search and bag icon always reachable. Bag icon shows no count badge pre-launch (single-item "bag" is really just "proceed to this design's Etsy listing" — see `checkout-handoff`). |
 | `button-primary` | One per screen: Add to Bag (Product), Shop the Collection (Home/Collection Story), Continue to Checkout (`checkout-handoff`) | Always the single primary action on its screen — never two `button-primary`s competing. Disabled state (not hidden) when its precondition isn't met (e.g. Add to Bag before a motif is chosen). |
 | `button-secondary` | View Details, Back to Collection, Change and Close (`design-summary`), See all designs (Home) | Never used for the primary conversion action; always paired with a `button-primary` elsewhere on the same screen, not standing alone as the only action. |
 | `checkout-handoff` | Product → Add to Bag | Confirms garment + motif + color/size in plain language, one `button-primary` forward ("Continue to Checkout"), says the visitor confirms that selection again on Etsy (the listing link cannot preselect style, color, or size), then forwards via the `shop.` host to the design's Etsy listing. Not skippable-by-accident — this is a deliberate pause, not a loading spinner. |
@@ -98,7 +98,7 @@ Behavioral; visual contrast lives in `DESIGN.md`.
 ## Responsive & Platform
 
 - **Mobile (primary):** single column throughout; motif gallery and product grids at 2 columns max; sticky Add to Bag bar; nav collapses to icon set (no hamburger drawer needed at this nav depth — three top-level items fit).
-- **Desktop:** motif gallery and product grids may widen to 3 columns; nav shows SHOP / COLLECTIONS / ABOUT as text labels inline rather than mobile's icon-forward treatment; story sections gain the wider `gutter-desktop` margin and can run image + text side-by-side rather than always stacked.
+- **Desktop:** motif gallery and product grids may widen to 3 columns; nav shows SHOP / COLLECTIONS / CUSTOM EMBROIDERY / ABOUT / CONTACT as text labels inline rather than mobile's icon-forward treatment; story sections gain the wider `gutter-desktop` margin and can run image + text side-by-side rather than always stacked.
 - Breakpoint specifics (exact px) weren't set during Discovery — `[ASSUMPTION]` treat ~768px as the mobile/desktop split until a build-time decision overrides it.
 
 ## Inspiration & Anti-patterns

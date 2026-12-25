@@ -15,6 +15,7 @@ import { garmentArtKind } from "@/lib/garment-art";
 import type { Motif } from "@/lib/motif-types";
 import { buildGallerySlides, defaultPhotoIndex } from "@/lib/picker-gallery";
 import { derivePicker, getColor, priceLabel, type Shop } from "@/lib/shop-types";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 type ProductPickerShellProps = {
   /** The design this page is for. It is fixed: the visitor never changes it here. */
@@ -433,9 +434,13 @@ export default function ProductPickerShell({ motif, shop, backHref, backLabel }:
               to accommodate, though we can&apos;t guarantee it.
             </p>
             <p className="mt-3 font-body text-body-sm">
-              Questions, custom requests, gift orders or wholesale? Write to{" "}
-              <a className="underline" href="mailto:hello@weatheredthread.com">
-                hello@weatheredthread.com
+              Questions,{" "}
+              <Link href="/custom-embroidery" className="underline underline-offset-2">
+                custom embroidery
+              </Link>
+              , gift orders or wholesale? Write to{" "}
+              <a className="underline" href={`mailto:${CONTACT_EMAIL}`}>
+                {CONTACT_EMAIL}
               </a>
               . We aim to reply within 24 hours.
             </p>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ClearBag from "@/components/clear-bag";
 import ButtonSecondary from "@/components/button-secondary";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Thank you — Weathered Thread",
@@ -28,8 +29,8 @@ export default function ThankYouPage() {
           <li>We&apos;ll send tracking details once it ships. Most packages arrive about 5–7 days later.</li>
           <li>
             Need to change something, or have a question? Email{" "}
-            <a className="underline underline-offset-2" href="mailto:hello@weatheredthread.com">
-              hello@weatheredthread.com
+            <a className="underline underline-offset-2" href={`mailto:${CONTACT_EMAIL}`}>
+              {CONTACT_EMAIL}
             </a>{" "}
             right away. We aim to reply within 24 hours.
           </li>
